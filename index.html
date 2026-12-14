@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel Financeiro Pessoal - controle seus gastos em 1 minuto por dia</title>
+<meta name="description" content="Painel financeiro que abre no navegador: lançamentos, resumo do mês, gastos por categoria e backup em CSV. Offline, sem cadastro e sem enviar seus dados para nenhum servidor.">
+<style>
+  :root { --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --text:#e6e8ee; --muted:#9aa3b2; --green:#2ecc71; --red:#e74c3c; --accent:#4f8cff; --border:#2a2f3a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 16px; }
+  header { padding: 22px 0; display:flex; justify-content: space-between; align-items:center; }
+  .logo { font-weight: 800; letter-spacing: .02em; }
+  .logo span { color: var(--accent); }
+  .btn { display:inline-block; background: var(--accent); color:#fff; text-decoration:none; padding: 12px 22px; border-radius: 10px; font-weight: 700; }
+  .btn.small { padding: 8px 14px; font-size: 14px; }
+  .hero { display:grid; grid-template-columns: 1.05fr 1fr; gap: 36px; align-items:center; padding: 42px 0 30px; }
+  @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
+  h1 { font-size: clamp(28px, 4.6vw, 44px); line-height: 1.12; margin: 0 0 14px; }
+  h1 em { color: var(--green); font-style: normal; }
+  .sub { color: var(--muted); font-size: 18px; line-height: 1.5; margin: 0 0 22px; }
+  .cta-row { display:flex; gap: 12px; align-items:center; flex-wrap: wrap; }
+  .price { font-size: 26px; font-weight: 800; }
+  .price small { color: var(--muted); font-weight: 400; font-size: 14px; }
+  .shot { width: 100%; border-radius: 14px; border: 1px solid var(--border); box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+  section.features { padding: 34px 0; }
+  h2 { font-size: 24px; margin: 0 0 18px; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+  .card .ic { font-size: 22px; }
+  .card h3 { margin: 8px 0 6px; font-size: 16px; }
+  .card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+  .strip { background: var(--panel); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 26px 0; text-align:center; }
+  .strip p { margin: 0; color: var(--muted); }
+  .final { text-align:center; padding: 46px 0 60px; }
+  .final .price { margin: 8px 0 20px; }
+  details { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { color: var(--muted); font-size: 14px; line-height: 1.5; }
+  footer { border-top: 1px solid var(--border); padding: 24px 0 40px; color: var(--muted); font-size: 13px; text-align:center; }
+  .badge { display:inline-block; background: rgba(46,204,113,.12); color: var(--green); border: 1px solid rgba(46,204,113,.35); padding: 5px 12px; border-radius: 999px; font-size: 13px; margin-bottom: 16px; }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="logo">Painel<span>Financeiro</span></div>
+  <a class="btn small" href="#comprar">Quero o painel</a>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <div class="badge">Funciona offline · sem cadastro · seus dados ficam com você</div>
+      <h1>Seu dinheiro controlado em <em>1 minuto por dia</em>.</h1>
+      <p class="sub">Um painel único que abre no seu navegador - sem instalar nada, sem assinatura e sem mandar seus dados para nenhum servidor. Lançe gastos, veja o resumo do mês e descubra para onde o dinheiro está indo.</p>
+      <div class="cta-row">
+        <span class="price">R$ 27,90 <small>pagamento único</small></span>
+        <a class="btn" href="#comprar">Quero o painel</a>
+        <a class="btn small" style="background:transparent;border:1px solid var(--border);color:var(--text)" href="demo.html">Testar grátis</a>
+      </div>
+    </div>
+    <div>
+      <img class="shot" src="assets/painel.jpeg" alt="Captura do Painel Financeiro Pessoal">
+    </div>
+  </section>
+
+  <section class="features">
+    <h2>O que ele faz por você</h2>
+    <div class="grid">
+      <div class="card"><div class="ic">⚡</div><h3>Lançamentos em segundos</h3><p>Data, descrição, categoria e valor - receita ou despesa. Sem planilha complicada.</p></div>
+      <div class="card"><div class="ic">📊</div><h3>Resumo do mês automático</h3><p>Quanto entrou, quanto saiu, saldo e o percentual do que você economizou.</p></div>
+      <div class="card"><div class="ic">🎯</div><h3>Gastos por categoria</h3><p>Barras e gráfico na hora - você vê onde o dinheiro está indo sem tabular nada.</p></div>
+      <div class="card"><div class="ic">🗓️</div><h3>Navegação por mês</h3><p>Volte e compare com os meses anteriores com um clique.</p></div>
+      <div class="card"><div class="ic">💾</div><h3>Backup em CSV</h3><p>Exporte e importe quando quiser. Seus dados são seus, sempre.</p></div>
+      <div class="card"><div class="ic">🔒</div><h3>Privado por desenho</h3><p>Funciona offline, sem conta e sem enviar nada para a internet.</p></div>
+    </div>
+  </section>
+
+  <div class="strip"><p>Para quem enche o mês e no dia 30 não sabe para onde foi o dinheiro.</p></div>
+
+  <section class="features" id="comprar">
+    <h2>Perguntas frequentes</h2>
+    <details><summary>Preciso instalar algo?</summary><p>Não. Você recebe um arquivo e abre com duplo clique em qualquer navegador (Chrome, Edge ou Firefox).</p></details>
+    <details><summary>Funciona no celular?</summary><p>O painel é responsivo, mas foi desenhado para computador. No celular você pode abrir o arquivo num navegador de arquivos ou usar o backup CSV para transferir.</p></details>
+    <details><summary>Meus dados vão para algum lugar?</summary><p>Não. Tudo fica no armazenamento do seu próprio navegador. Nada é enviado para servidor nenhum.</p></details>
+    <details><summary>E se eu trocar de computador?</summary><p>Exporte o CSV no painel e importe na outra máquina.</p></details>
+  </section>
+
+  <section class="final">
+    <h2>Comece hoje a saber para onde vai seu dinheiro</h2>
+    <div class="price">R$ 27,90 <small>· pagamento único · acesso imediato ao arquivo</small></div>
+    <a class="btn" href="#comprar">Quero o painel</a>
+    <p style="color:var(--muted);font-size:13px;margin-top:18px">Link de compra em breve - o checkout será aberto aqui quando a loja estiver ativa.</p>
+  </section>
+</main>
+
+<footer>
+  Painel Financeiro Pessoal · feito para funcionar offline · © 2026
+</footer>
+</body>
+</html>

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel Financeiro Pessoal</title>
+<style>
+  :root {
+    --bg: #0f1115; --panel: #171a21; --panel2: #1e222b; --text: #e6e8ee;
+    --muted: #9aa3b2; --green: #2ecc71; --red: #e74c3c; --accent: #4f8cff; --border: #2a2f3a;
+  }
+  [data-theme="light"] {
+    --bg: #f4f6fa; --panel: #ffffff; --panel2: #eef1f6; --text: #1b1f27;
+    --muted: #5b6472; --border: #dde2ea;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 16px 64px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+  h1 { font-size: 22px; margin: 0; }
+  .month-nav { display: flex; align-items: center; gap: 8px; }
+  .month-nav button { background: var(--panel2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 6px 12px; cursor: pointer; font-size: 14px; }
+  .month-nav .label { min-width: 150px; text-align: center; font-weight: 600; text-transform: capitalize; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .card .k { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  .card .v { font-size: 24px; font-weight: 700; margin-top: 6px; }
+  .v.green { color: var(--green); } .v.red { color: var(--red); }
+  .cols { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
+  @media (max-width: 820px) { .cols { grid-template-columns: 1fr; } }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .panel h2 { font-size: 15px; margin: 0 0 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  form.add { display: grid; grid-template-columns: 100px 1fr 130px 110px 90px 44px; gap: 8px; margin-bottom: 12px; }
+  @media (max-width: 820px) { form.add { grid-template-columns: 1fr 1fr; } }
+  input, select { background: var(--panel2); border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: 8px 10px; font-size: 14px; width: 100%; }
+  button.primary { background: var(--accent); color: #fff; border: 0; border-radius: 8px; cursor: pointer; font-size: 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 500; font-size: 12px; text-transform: uppercase; }
+  td.num { text-align: right; white-space: nowrap; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--panel2); font-size: 12px; }
+  .del { background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 15px; }
+  .del:hover { color: var(--red); }
+  .bars { display: flex; flex-direction: column; gap: 10px; }
+  .bar-row .top { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
+  .bar-bg { height: 8px; background: var(--panel2); border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width .2s; }
+  .bar-fill.over { background: var(--red); }
+  canvas { width: 100%; height: 180px; }
+  .tools { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .tools button { background: var(--panel2); border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 13px; }
+  .empty { color: var(--muted); font-size: 14px; padding: 12px 0; }
+  footer { margin-top: 28px; color: var(--muted); font-size: 12px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Painel Financeiro Pessoal</h1>
+    <div class="month-nav">
+      <button id="prev" aria-label="Mês anterior">&larr;</button>
+      <span class="label" id="monthLabel"></span>
+      <button id="next" aria-label="Próximo mês">&rarr;</button>
+      <button id="theme" title="Tema">◐</button>
+    </div>
+  </header>
+
+  <section class="cards">
+    <div class="card"><div class="k">Receitas</div><div class="v green" id="sumIn">R$ 0,00</div></div>
+    <div class="card"><div class="k">Despesas</div><div class="v red" id="sumOut">R$ 0,00</div></div>
+    <div class="card"><div class="k">Saldo do mês</div><div class="v" id="sumNet">R$ 0,00</div></div>
+    <div class="card"><div class="k">Economia</div><div class="v" id="sumRate">-</div></div>
+  </section>
+
+  <div class="cols">
+    <div class="panel">
+      <h2>Lançamentos</h2>
+      <form class="add" id="addForm">
+        <input type="date" id="fDate" required>
+        <input type="text" id="fDesc" placeholder="Descrição" required maxlength="80">
+        <select id="fCat"></select>
+        <input type="number" id="fValue" placeholder="Valor" step="0.01" min="0.01" required>
+        <select id="fType"><option value="out">Despesa</option><option value="in">Receita</option></select>
+        <button class="primary" type="submit" title="Adicionar">+</button>
+      </form>
+      <table>
+        <thead><tr><th>Data</th><th>Descrição</th><th>Categoria</th><th class="num">Valor</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="empty" id="emptyMsg">Nenhum lançamento neste mês. Adicione o primeiro acima.</div>
+      <div class="tools">
+        <button id="exportCsv">Exportar CSV</button>
+        <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)">Importar CSV
+          <input type="file" id="importCsv" accept=".csv,text/csv" style="display:none">
+          <button type="button" id="importBtn" style="background:var(--panel2);border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:8px;cursor:pointer;font-size:13px">Escolher arquivo</button>
+        </label>
+        <button id="resetAll" style="color:var(--red)">Limpar tudo</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Gastos por categoria</h2>
+      <div class="bars" id="bars"></div>
+      <h2 style="margin-top:20px">Distribuição</h2>
+      <canvas id="chart" width="360" height="180"></canvas>
+    </div>
+  </div>
+
+  <footer>Seus dados ficam apenas neste navegador (localStorage). Exporte um CSV para backup.</footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var CATS = ['Moradia', 'Alimentação', 'Transporte', 'Saúde', 'Lazer', 'Educação', 'Compras', 'Contas', 'Salário', 'Outros'];
+  var KEY = 'painel-financas-v1';
+  var state = load();
+  var view = new Date(); view.setDate(1);
+
+  function load() {
+    try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.items)) return s; } catch (e) {}
+    return { items: [], budgets: {}, theme: 'dark' };
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function fmt(v) { return (v < 0 ? '-R$ ' : 'R$ ') + Math.abs(v).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function ym(date) { return date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0'); }
+  function isView(it) { return it.date.slice(0, 7) === ym(view); }
+
+  function render() {
+    document.documentElement.dataset.theme = state.theme;
+    var ml = document.getElementById('monthLabel');
+    ml.textContent = view.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+
+    var items = state.items.filter(isView).sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+    var tin = 0, tout = 0;
+    items.forEach(function (it) { if (it.type === 'in') tin += it.value; else tout += it.value; });
+    document.getElementById('sumIn').textContent = fmt(tin);
+    document.getElementById('sumOut').textContent = fmt(tout);
+    var net = tin - tout;
+    var netEl = document.getElementById('sumNet');
+    netEl.textContent = fmt(net);
+    netEl.className = 'v ' + (net >= 0 ? 'green' : 'red');
+    document.getElementById('sumRate').textContent = tin > 0 ? Math.round((net / tin) * 100) + '%' : '-';
+
+    var rows = document.getElementById('rows');
+    rows.innerHTML = '';
+    items.forEach(function (it) {
+      var tr = document.createElement('tr');
+      var v = it.type === 'in' ? fmt(it.value) : '-' + fmt(it.value);
+      tr.innerHTML = '<td>' + it.date.split('-').reverse().join('/') + '</td>' +
+        '<td></td><td><span class="tag"></span></td>' +
+        '<td class="num" style="color:' + (it.type === 'in' ? 'var(--green)' : 'var(--red)') + '">' + v + '</td>' +
+        '<td><button class="del" title="Remover">×</button></td>';
+      tr.children[1].textContent = it.desc;
+      tr.querySelector('.tag').textContent = it.cat;
+      tr.querySelector('.del').addEventListener('click', function () {
+        state.items = state.items.filter(function (x) { return x.id !== it.id; });
+        save(); render();
+      });
+      rows.appendChild(tr);
+    });
+    document.getElementById('emptyMsg').style.display = items.length ? 'none' : 'block';
+
+    var byCat = {};
+    items.forEach(function (it) { if (it.type === 'out') byCat[it.cat] = (byCat[it.cat] || 0) + it.value; });
+    var bars = document.getElementById('bars');
+    bars.innerHTML = '';
+    var max = 0;
+    Object.keys(byCat).forEach(function (c) { if (byCat[c] > max) max = byCat[c]; });
+    if (!max) bars.innerHTML = '<div class="empty">Sem despesas no mês.</div>';
+    Object.keys(byCat).sort(function (a, b) { return byCat[b] - byCat[a]; }).forEach(function (c) {
+      var row = document.createElement('div');
+      row.className = 'bar-row';
+      var pct = max ? Math.round((byCat[c] / max) * 100) : 0;
+      row.innerHTML = '<div class="top"><span></span><span></span></div>' +
+        '<div class="bar-bg"><div class="bar-fill" style="width:' + pct + '%"></div></div>';
+      row.querySelectorAll('.top span')[0].textContent = c;
+      row.querySelectorAll('.top span')[1].textContent = fmt(byCat[c]);
+      bars.appendChild(row);
+    });
+
+    drawChart(byCat);
+  }
+
+  function drawChart(byCat) {
+    var cv = document.getElementById('chart');
+    var ctx = cv.getContext('2d');
+    var dpr = window.devicePixelRatio || 1;
+    var w = cv.clientWidth || 360, h = 180;
+    cv.width = w * dpr; cv.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    var entries = Object.keys(byCat).map(function (k) { return [k, byCat[k]]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 6);
+    if (!entries.length) return;
+    var max = entries[0][1] || 1;
+    var colors = ['#4f8cff', '#2ecc71', '#e74c3c', '#f1c40f', '#9b59b6', '#1abc9c'];
+    var left = 8, gap = 10;
+    var bw = (w - left * 2 - gap * (entries.length - 1)) / entries.length;
+    var style = getComputedStyle(document.documentElement);
+    entries.forEach(function (e, i) {
+      var bh = Math.max(4, (e[1] / max) * (h - 40));
+      var x = left + i * (bw + gap);
+      ctx.fillStyle = colors[i % colors.length];
+      ctx.beginPath();
+      ctx.roundRect ? ctx.roundRect(x, h - 24 - bh, bw, bh, 4) : ctx.rect(x, h - 24 - bh, bw, bh);
+      ctx.fill();
+      ctx.fillStyle = style.getPropertyValue('--muted');
+      ctx.font = '10px system-ui';
+      ctx.textAlign = 'center';
+      ctx.fillText(e[0].slice(0, 9), x + bw / 2, h - 8);
+    });
+  }
+
+  var sel = document.getElementById('fCat');
+  CATS.forEach(function (c) { var o = document.createElement('option'); o.value = o.textContent = c; sel.appendChild(o); });
+
+  document.getElementById('addForm').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var date = document.getElementById('fDate').value;
+    var desc = document.getElementById('fDesc').value.trim();
+    var cat = document.getElementById('fCat').value;
+    var value = parseFloat(document.getElementById('fValue').value);
+    var type = document.getElementById('fType').value;
+    if (!date || !desc || !(value > 0)) return;
+    state.items.push({ id: Date.now() + '-' + Math.random().toString(36).slice(2, 8), date: date, desc: desc, cat: cat, value: value, type: type });
+    save();
+    document.getElementById('fDesc').value = '';
+    document.getElementById('fValue').value = '';
+    document.getElementById('fDesc').focus();
+    if (date.slice(0, 7) !== ym(view)) { view = new Date(date + 'T12:00:00'); view.setDate(1); }
+    render();
+  });
+
+  document.getElementById('prev').addEventListener('click', function () { view.setMonth(view.getMonth() - 1); render(); });
+  document.getElementById('next').addEventListener('click', function () { view.setMonth(view.getMonth() + 1); render(); });
+  document.getElementById('theme').addEventListener('click', function () { state.theme = state.theme === 'dark' ? 'light' : 'dark'; save(); render(); });
+
+  document.getElementById('exportCsv').addEventListener('click', function () {
+    var lines = ['data,descricao,categoria,tipo,valor'];
+    state.items.forEach(function (it) { lines.push([it.date, '"' + it.desc.replace(/"/g, '""') + '"', it.cat, it.type, it.value].join(',')); });
+    var blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'financas.csv';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  document.getElementById('importBtn').addEventListener('click', function () { document.getElementById('importCsv').click(); });
+  document.getElementById('importCsv').addEventListener('change', function (ev) {
+    var file = ev.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var rows = String(reader.result).split(/\r?\n/).slice(1);
+      var added = 0;
+      rows.forEach(function (line) {
+        if (!line.trim()) return;
+        var parts = line.match(/("([^"]|"")*"|[^,]*)(,|$)/g).map(function (p) { return p.replace(/,$/, ''); });
+        if (parts.length < 5) return;
+        var date = parts[0].trim();
+        var desc = parts[1].replace(/^"|"$/g, '').replace(/""/g, '"').trim();
+        var cat = parts[2].trim();
+        var type = parts[3].trim() === 'in' ? 'in' : 'out';
+        var value = parseFloat(parts[4]);
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !(value > 0)) return;
+        state.items.push({ id: Date.now() + '-' + Math.random().toString(36).slice(2, 8), date: date, desc: desc || 'Importado', cat: cat || 'Outros', value: value, type: type });
+        added++;
+      });
+      save(); render();
+      alert(added + ' lançamentos importados.');
+    };
+    reader.readAsText(file, 'utf-8');
+    ev.target.value = '';
+  });
+
+  document.getElementById('resetAll').addEventListener('click', function () {
+    if (confirm('Apagar todos os lançamentos?')) { state.items = []; save(); render(); }
+  });
+
+  var today = new Date();
+  document.getElementById('fDate').value = today.toISOString().slice(0, 10);
+  render();
+})();
+</script>
+</body>
+</html>
