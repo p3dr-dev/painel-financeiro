@@ -2,4 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://p3dr-dev.github.io/painel-financeiro/</loc><priority>1.0</priority></url>
   <url><loc>https://p3dr-dev.github.io/painel-financeiro/demo.html</loc><priority>0.8</priority></url>
+  <url><loc>https://p3dr-dev.github.io/painel-financeiro/artigos/como-controlar-gastos.html</loc><priority>0.7</priority></url>
+  <url><loc>https://p3dr-dev.github.io/painel-financeiro/artigos/planilha-vs-app.html</loc><priority>0.7</priority></url>
+  <url><loc>https://p3dr-dev.github.io/painel-financeiro/artigos/como-guardar-dinheiro.html</loc><priority>0.7</priority></url>
 </urlset>
