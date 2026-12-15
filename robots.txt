@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://p3dr-dev.github.io/painel-financeiro/sitemap.xml
