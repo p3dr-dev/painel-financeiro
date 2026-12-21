@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CDB ou poupança? Calculadora de rendimento com IR</title>
+<meta name="description" content="Compare CDB, poupança e LCI/LCA: rendimento bruto, imposto de renda e quanto sobra líquido, com aportes mensais. Taxas do Banco Central editáveis.">
+<link rel="canonical" href="https://p3dr-dev.github.io/painel-financeiro/ferramentas/cdb-ou-poupanca.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CDB ou poupança? Calculadora de rendimento com IR">
+<meta property="og:description" content="Compare CDB, poupança e LCI/LCA: rendimento bruto, imposto de renda e quanto sobra líquido, com aportes mensais. Taxas do Banco Central editáveis.">
+<meta property="og:url" content="https://p3dr-dev.github.io/painel-financeiro/ferramentas/cdb-ou-poupanca.html">
+<meta property="og:image" content="https://p3dr-dev.github.io/painel-financeiro/assets/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Comparador CDB x poupança x LCI",
+  "url": "https://p3dr-dev.github.io/painel-financeiro/ferramentas/cdb-ou-poupanca.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "description": "Compare CDB, poupança e LCI/LCA: rendimento bruto, imposto de renda e quanto sobra líquido, com aportes mensais. Taxas do Banco Central editáveis.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "BRL"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Painel Financeiro"
+  }
+}
+</script>
+<style>
+  :root { --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --text:#e6e8ee; --muted:#9aa3b2; --green:#2ecc71; --red:#e74c3c; --accent:#4f8cff; --border:#2a2f3a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 40px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: clamp(26px, 4vw, 36px); line-height:1.15; margin: 8px 0 12px; }
+  h2 { margin-top: 34px; font-size: 21px; }
+  .lead { color: var(--muted); font-size: 17px; }
+  .calc { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin: 24px 0; }
+  .calc label { display:block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; text-transform: uppercase; letter-spacing: .05em; }
+  .calc input { width:100%; background: var(--panel2); border:1px solid var(--border); color:var(--text); border-radius: 10px; padding: 10px 12px; font-size: 16px; }
+  .row { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .row3 { display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  @media (max-width: 620px) { .row, .row3 { grid-template-columns: 1fr; } }
+  .result { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 18px; }
+  .res { background: var(--panel2); border:1px solid var(--border); border-radius: 12px; padding: 14px; }
+  .res.best { border-color: var(--green); box-shadow: 0 0 0 1px var(--green) inset; }
+  .res .k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .res .v { font-size: 24px; font-weight: 800; margin-top: 4px; }
+  .res .v.green { color: var(--green); }
+  .res .d { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .badge { display:inline-block; background: rgba(46,204,113,.12); color: var(--green); border: 1px solid rgba(46,204,113,.35); padding: 3px 10px; border-radius: 999px; font-size: 12px; margin-top: 8px; }
+  table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+  th, td { border-bottom: 1px solid var(--border); padding: 8px; text-align: left; }
+  th { color: var(--muted); font-size: 12px; text-transform: uppercase; font-weight: 500; }
+  .muted { color: var(--muted); }
+  .card { background: var(--panel); border:1px solid var(--border); border-radius: 14px; padding: 18px 20px; margin: 24px 0; }
+  .cta { display:inline-block; background:#3670d8; color:#fff; text-decoration:none; padding: 12px 22px; border-radius: 10px; font-weight: 700; margin-top: 12px; }
+  footer { margin-top: 40px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--border); padding-top: 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<p><small><a href="../index.html">Início</a> › <a href="../guia.html">Guia</a> › Ferramentas</small></p>
+<h1>CDB ou poupança? Calculadora de rendimento com IR</h1>
+<p class="lead">Coloque quanto vai investir e compare o que sobra no bolso em cada opção - já descontando o imposto de renda. As taxas vêm preenchidas com os valores atuais do Banco Central e podem ser editadas.</p>
+
+<div class="calc">
+  <div class="row">
+    <div><label for="inicial">Valor inicial (R$)</label><input id="inicial" type="number" min="0" step="100" value="1000"></div>
+    <div><label for="aporte">Aporte por mês (R$)</label><input id="aporte" type="number" min="0" step="50" value="200"></div>
+  </div>
+  <div class="row">
+    <div><label for="meses">Prazo (meses)</label><input id="meses" type="number" min="1" max="600" step="1" value="12"></div>
+    <div><label for="cdi">CDI (% ao ano)</label><input id="cdi" type="number" min="0" step="0.05" value="13.65"></div>
+  </div>
+  <div class="row3">
+    <div><label for="cdbPct">CDB (% do CDI)</label><input id="cdbPct" type="number" min="0" step="1" value="100"></div>
+    <div><label for="lciPct">LCI/LCA (% do CDI)</label><input id="lciPct" type="number" min="0" step="1" value="90"></div>
+    <div><label for="poupMes">Poupança (% ao mês)</label><input id="poupMes" type="number" min="0" step="0.01" value="0.6424"></div>
+  </div>
+  <p class="muted" style="font-size:13px;margin-bottom:0">Taxas de referência em 21/12/2026: CDI 13,65% a.a. e poupança 0,6424% a.m. (Banco Central). Edite se mudarem.</p>
+
+  <div class="result">
+    <div class="res" id="card-poupanca">
+      <div class="k">Poupança · isenta</div>
+      <div class="v" id="v-poupanca">-</div>
+      <div class="d" id="d-poupanca">-</div>
+    </div>
+    <div class="res" id="card-cdb">
+      <div class="k">CDB · paga IR</div>
+      <div class="v green" id="v-cdb">-</div>
+      <div class="d" id="d-cdb">-</div>
+    </div>
+    <div class="res" id="card-lci">
+      <div class="k">LCI/LCA · isenta</div>
+      <div class="v" id="v-lci">-</div>
+      <div class="d" id="d-lci">-</div>
+    </div>
+  </div>
+  <p style="margin:14px 0 0" id="melhor"></p>
+</div>
+
+<h2>O que cada opção paga de imposto</h2>
+<table>
+<tr><th>Onde você investe</th><th>Imposto de renda</th><th>Observação</th></tr>
+<tr><td>Poupança</td><td>Isenta</td><td>Costuma render menos que o CDI, mas não tem risco de mercado.</td></tr>
+<tr><td>CDB</td><td>Regressivo (22,5% a 15%)</td><td>Quanto mais tempo, menor o imposto sobre o rendimento.</td></tr>
+<tr><td>LCI/LCA</td><td>Isenta</td><td>Por isso um LCI de 90% do CDI pode empatar com um CDB de 100%.</td></tr>
+<tr><td>Tesouro Selic</td><td>Regressivo como o CDB</td><td>Liquidez alta; taxa costuma acompanhar a Selic.</td></tr>
+</table>
+
+<h2>Como funciona o IR regressivo</h2>
+<table>
+<tr><th>Tempo do dinheiro investido</th><th>Imposto sobre o rendimento</th></tr>
+<tr><td>Até 180 dias</td><td>22,5%</td></tr>
+<tr><td>181 a 360 dias</td><td>20%</td></tr>
+<tr><td>361 a 720 dias</td><td>17,5%</td></tr>
+<tr><td>Acima de 720 dias</td><td>15%</td></tr>
+</table>
+<p>O imposto só incide sobre o rendimento (lucro), nunca sobre o valor que você investiu. Em resgates antes de 30 dias ainda entra o IOF regressivo - esta calculadora simula resgates em meses fechados, por isso não aplica IOF.</p>
+
+<h2>Antes de escolher, confira</h2>
+<ul>
+  <li><strong>Liquidez</strong>: o CDB resgata quando? No vencimento ou a qualquer momento? A poupança é livre.</li>
+  <li><strong>FGC</strong>: CDB, LCI e LCA cobertos até R$ 250 mil por instituição (CPF). Acima disso, diversifique.</li>
+  <li><strong>Taxa real</strong>: compare o rendimento com a inflação - ganhar 10% com inflação de 6% é ganhar 4% de verdade.</li>
+  <li><strong>Prazo</strong>: deixar 12 meses rende mais que resgatar em 3 por causa do IR.</li>
+</ul>
+
+<div class="card">
+<p><strong>Quer controlar o quanto sobra de verdade?</strong> O Painel Financeiro Pessoal registra os rendimentos, o orçamento por categoria e o que você consegue poupar por mês - offline no navegador, R$ 27,90 uma vez.</p>
+<a class="cta" href="https://pay.hotmart.com/V108981642F?src=ferramenta-cdb-ou-poupanca">Quero o painel - R$ 27,90</a>
+<p class="muted" style="margin-bottom:0">Prefere ver antes? <a href="../demo.html">Teste a demo grátis</a>.</p>
+</div>
+
+<p class="muted">Compartilhe esta ferramenta gratuita: <a href="https://wa.me/?text=CDB%20ou%20poupan%C3%A7a%3F%20Calculadora%20de%20rendimento%20com%20IR%20https%3A%2F%2Fp3dr-dev.github.io%2Fpainel-financeiro%2Fferramentas%2Fcdb-ou-poupanca.html" rel="noopener">WhatsApp</a> · <a href="https://t.me/share/url?url=https%3A%2F%2Fp3dr-dev.github.io%2Fpainel-financeiro%2Fferramentas%2Fcdb-ou-poupanca.html&text=CDB%20ou%20poupan%C3%A7a%3F%20Calculadora%20de%20rendimento%20com%20IR" rel="noopener">Telegram</a> · <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fp3dr-dev.github.io%2Fpainel-financeiro%2Fferramentas%2Fcdb-ou-poupanca.html&text=CDB%20ou%20poupan%C3%A7a%3F%20Calculadora%20de%20rendimento%20com%20IR" rel="noopener">X</a></p>
+<footer>Ferramenta gratuita do <a href="../index.html">Painel Financeiro Pessoal</a> · cálculos feitos no seu navegador, nada é enviado para servidores</footer>
+</div>
+<script>
+function brl(v) { return 'R$ ' + v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+var $ = function (id) { return document.getElementById(id); };
+// <calc>
+function simular(cfg) {
+  var inicial = cfg.inicial, aporte = cfg.aporte, meses = cfg.meses;
+  var cdi = cfg.cdiAA;
+  var taxas = {
+    poupanca: cfg.poupMes / 100,
+    cdb: Math.pow(1 + (cdi * cfg.cdbPct / 100) / 100, 1 / 12) - 1,
+    lci: Math.pow(1 + (cdi * cfg.lciPct / 100) / 100, 1 / 12) - 1
+  };
+  function irPct(dias) {
+    if (dias <= 180) return 22.5;
+    if (dias <= 360) return 20;
+    if (dias <= 720) return 17.5;
+    return 15;
+  }
+  function projeta(rateMes, tributavel) {
+    var lots = [];
+    if (inicial > 0) lots.push({ p: inicial, g: inicial, start: 0 });
+    for (var m = 1; m <= meses; m++) {
+      for (var i = 0; i < lots.length; i++) lots[i].g *= (1 + rateMes);
+      if (aporte > 0) lots.push({ p: aporte, g: aporte, start: m });
+    }
+    var bruto = 0, ir = 0;
+    for (var j = 0; j < lots.length; j++) {
+      var lot = lots[j];
+      var ganho = lot.g - lot.p;
+      var dias = (meses - lot.start) * 30;
+      var imposto = tributavel && ganho > 0 ? ganho * irPct(dias) / 100 : 0;
+      bruto += lot.g;
+      ir += imposto;
+    }
+    var investido = inicial + aporte * meses;
+    return { investido: investido, bruto: bruto, ir: ir, liquido: bruto - ir, rendLiquido: bruto - ir - investido };
+  }
+  return {
+    poupanca: projeta(taxas.poupanca, false),
+    cdb: projeta(taxas.cdb, true),
+    lci: projeta(taxas.lci, false),
+    taxasMes: { poupanca: taxas.poupanca * 100, cdb: taxas.cdb * 100, lci: taxas.lci * 100 }
+  };
+}
+// </calc>
+function calc() {
+  var cfg = {
+    inicial: parseFloat($('inicial').value) || 0,
+    aporte: parseFloat($('aporte').value) || 0,
+    meses: Math.max(1, parseInt($('meses').value, 10) || 1),
+    cdiAA: parseFloat($('cdi').value) || 0,
+    cdbPct: parseFloat($('cdbPct').value) || 0,
+    lciPct: parseFloat($('lciPct').value) || 0,
+    poupMes: parseFloat($('poupMes').value) || 0
+  };
+  var r = simular(cfg);
+  $('v-poupanca').textContent = brl(r.poupanca.liquido);
+  $('d-poupanca').textContent = 'Bruto ' + brl(r.poupanca.bruto) + ' · sem IR · rendeu ' + brl(r.poupanca.rendLiquido);
+  $('v-cdb').textContent = brl(r.cdb.liquido);
+  $('d-cdb').textContent = 'Bruto ' + brl(r.cdb.bruto) + ' · IR ' + brl(r.cdb.ir) + ' · rendeu ' + brl(r.cdb.rendLiquido);
+  $('v-lci').textContent = brl(r.lci.liquido);
+  $('d-lci').textContent = 'Bruto ' + brl(r.lci.bruto) + ' · sem IR · rendeu ' + brl(r.lci.rendLiquido);
+  var opts = [['Poupança', r.poupanca.liquido, 'card-poupanca'], ['CDB', r.cdb.liquido, 'card-cdb'], ['LCI/LCA', r.lci.liquido, 'card-lci']];
+  opts.sort(function (a, b) { return b[1] - a[1]; });
+  ['card-poupanca', 'card-cdb', 'card-lci'].forEach(function (id) { $(id).classList.remove('best'); });
+  $(opts[0][2]).classList.add('best');
+  $('melhor').innerHTML = '<strong>Melhor opção neste cenário:</strong> ' + opts[0][0] + ' com ' + brl(opts[0][1]) + ' líquido. Total investido: ' + brl(r.cdb.investido) + '.';
+}
+['inicial', 'aporte', 'meses', 'cdi', 'cdbPct', 'lciPct', 'poupMes'].forEach(function (id) {
+  $(id).addEventListener('input', calc);
+  $(id).addEventListener('change', calc);
+});
+calc();
+</script>
+</body>
+</html>
