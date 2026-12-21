@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de orçamento mensal por categoria</title>
+<meta name="description" content="Monte seu orçamento mensal: informe a renda e quanto vai para cada categoria. Veja quanto comprometeu, quanto sobra e onde o dinheiro está pesando.">
+<link rel="canonical" href="https://p3dr-dev.github.io/painel-financeiro/ferramentas/orcamento-por-categoria.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de orçamento mensal por categoria">
+<meta property="og:description" content="Monte seu orçamento mensal: informe a renda e quanto vai para cada categoria. Veja quanto comprometeu, quanto sobra e onde o dinheiro está pesando.">
+<meta property="og:url" content="https://p3dr-dev.github.io/painel-financeiro/ferramentas/orcamento-por-categoria.html">
+<meta property="og:image" content="https://p3dr-dev.github.io/painel-financeiro/assets/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Calculadora de orçamento mensal por categoria",
+  "url": "https://p3dr-dev.github.io/painel-financeiro/ferramentas/orcamento-por-categoria.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "description": "Monte seu orçamento mensal: informe a renda e quanto vai para cada categoria. Veja quanto comprometeu, quanto sobra e onde o dinheiro está pesando.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "BRL"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Painel Financeiro"
+  }
+}
+</script>
+<style>
+  :root { --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --text:#e6e8ee; --muted:#9aa3b2; --green:#2ecc71; --red:#e74c3c; --accent:#4f8cff; --border:#2a2f3a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: clamp(26px, 4vw, 36px); line-height:1.15; margin: 8px 0 12px; }
+  h2 { margin-top: 34px; font-size: 21px; }
+  .lead { color: var(--muted); font-size: 17px; }
+  .calc { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin: 24px 0; }
+  .calc label { display:block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; text-transform: uppercase; letter-spacing: .05em; }
+  .calc input, .calc select { width:100%; background: var(--panel2); border:1px solid var(--border); color:var(--text); border-radius: 10px; padding: 10px 12px; font-size: 16px; }
+  .row { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+  .result { display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 18px; }
+  .res { background: var(--panel2); border:1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+  .res .k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .res .v { font-size: 22px; font-weight: 800; margin-top: 4px; }
+  .res .v.green { color: var(--green); }
+  .res .v.accent { color: var(--accent); }
+  .bar-bg { height: 10px; background: var(--panel2); border-radius: 999px; overflow: hidden; margin-top: 14px; border:1px solid var(--border); }
+  .bar-fill { height: 100%; background: var(--green); border-radius: 999px; width: 0; transition: width .25s; }
+  table { width:100%; border-collapse: collapse; font-size: 14px; margin-top: 16px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-size: 12px; text-transform: uppercase; font-weight: 500; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  .cta-card { background: linear-gradient(135deg, rgba(79,140,255,.12), rgba(46,204,113,.08)); border:1px solid var(--border); border-radius: 16px; padding: 20px; margin: 34px 0 10px; }
+  .btn { display:inline-block; background:#3670d8; color:#fff; text-decoration:none; padding: 12px 22px; border-radius: 10px; font-weight: 700; margin-top: 8px; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .note { background: var(--panel); border-left: 3px solid var(--accent); border-radius: 8px; padding: 12px 14px; margin: 18px 0; color: var(--muted); font-size: 14px; }
+  .faq details { background: var(--panel); border:1px solid var(--border); border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; }
+  .faq summary { cursor: pointer; font-weight: 600; }
+  .faq p { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+  footer { border-top: 1px solid var(--border); margin-top: 40px; padding-top: 20px; color: var(--muted); font-size: 13px; text-align:center; }
+  small a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<p><small><a href="../index.html">Início</a> › Ferramentas grátis</small></p>
+<h1>Calculadora de orçamento mensal por categoria</h1>
+<p class="lead">Defina a renda e o teto de cada categoria: veja na hora quanto do mês está comprometido e o que sobra para guardar.</p>
+
+<div class="calc">
+
+<label for="renda">Renda líquida mensal (R$)</label>
+<input id="renda" type="number" min="0" step="100" value="5000">
+<div class="row" style="margin-top:6px">
+  <div><label for="c0">Moradia (R$)</label><input id="c0" class="cat" type="number" min="0" step="50" value="1500"></div>
+  <div><label for="c1">Alimentação (R$)</label><input id="c1" class="cat" type="number" min="0" step="50" value="900"></div>
+  <div><label for="c2">Transporte (R$)</label><input id="c2" class="cat" type="number" min="0" step="50" value="400"></div>
+  <div><label for="c3">Saúde (R$)</label><input id="c3" class="cat" type="number" min="0" step="50" value="300"></div>
+  <div><label for="c4">Lazer (R$)</label><input id="c4" class="cat" type="number" min="0" step="50" value="300"></div>
+  <div><label for="c5">Dívidas (R$)</label><input id="c5" class="cat" type="number" min="0" step="50" value="200"></div>
+  <div><label for="c6">Outros (R$)</label><input id="c6" class="cat" type="number" min="0" step="50" value="200"></div>
+</div>
+<div class="result">
+  <div class="res"><div class="k">Comprometido</div><div class="v" id="total">-</div></div>
+  <div class="res"><div class="k">Sobra</div><div class="v green" id="sobra">-</div></div>
+  <div class="res"><div class="k">% da renda</div><div class="v accent" id="pct">-</div></div>
+</div>
+<div class="bar-bg"><div class="bar-fill" id="bar"></div></div>
+<p class="muted" id="aviso" style="margin:8px 0 0"></p>
+<h2 style="font-size:15px;margin:20px 0 8px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em">Onde o dinheiro está indo</h2>
+<div id="lista" style="font-size:14px"></div>
+
+</div>
+
+
+<h2>Por que orçamento por categoria funciona</h2>
+<p>Um número só ("gastar menos") não diz nada. Um teto por categoria diz exatamente onde cortar. A ideia é simples: antes do mês começar, cada real tem um destino - e quando uma categoria estoura, você vê na hora, não no dia 30.</p>
+<h2>Como definir os tetos</h2>
+<ol>
+  <li>Use o mês passado como base (extrato e fatura), não o ideal.</li>
+  <li>Comece protegendo moradia, alimentação, transporte e saúde.</li>
+  <li>Reserve algo para lazer - orçamento sem prazer não dura.</li>
+  <li>Coloque a dívida como categoria: juro alto é o gasto que mais cresce.</li>
+  <li>Se sobra sobrou pouco: corte a maior categoria de "Outros" primeiro.</li>
+</ol>
+<div class="note">Dica: um orçamento só vive se você o acompanha. O <a href="../demo.html">Painel Financeiro Pessoal</a> permite lançar gastos por categoria e definir o teto de cada uma - a barra fica vermelha quando estoura.</div>
+<div class="faq">
+<details><summary>O que conta como "Outros"?</summary><p>Assinaturas, presentes, imprevistos e tudo que não tem categoria fixa. Se "Outros" passa de 10% da renda por muitos meses, crie uma categoria nova.</p></details>
+<details><summary>Orçamento com renda variável?</summary><p>Use a menor renda dos últimos 3 meses como base - e trate o que vier acima disso como reforço de reserva, não como gasto.</p></details>
+</div>
+
+
+<div class="cta-card">
+  <p><strong>Quer controlar gastos, orçamentos e metas num painel único?</strong> O Painel Financeiro Pessoal roda no navegador, funciona offline e não pede cadastro.</p>
+  <a class="btn" href="https://pay.hotmart.com/V108981642F?src=ferramenta-orcamento-por-categoria">Quero o painel - R$ 27,90</a>
+  <p class="muted" style="margin-bottom:0">Prefere ver antes? <a href="../demo.html">Teste a demo grátis</a>.</p>
+</div>
+
+<footer>Ferramenta gratuita do <a href="../index.html">Painel Financeiro Pessoal</a> · cálculos feitos no seu navegador, nada é enviado para servidores</footer>
+</div>
+<script>
+function brl(v) { return 'R$ ' + v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+var $ = function (id) { return document.getElementById(id); };
+function calc() {
+  var renda = parseFloat($('renda').value) || 0;
+  var total = 0;
+  var valores = Array.from(document.querySelectorAll('.cat')).map(function (el) {
+    var v = parseFloat(el.value) || 0;
+    total += v;
+    return v;
+  });
+  var sobra = renda - total;
+  var pct = renda > 0 ? (total / renda) * 100 : 0;
+  $('total').textContent = brl(total);
+  $('sobra').textContent = brl(sobra);
+  $('sobra').style.color = sobra >= 0 ? 'var(--green)' : 'var(--red)';
+  $('pct').textContent = Math.round(pct) + '%';
+  var bar = $('bar');
+  bar.style.width = Math.min(100, pct) + '%';
+  bar.style.background = pct > 100 ? 'var(--red)' : (pct > 80 ? '#f1c40f' : 'var(--green)');
+  $('aviso').textContent = sobra < 0
+    ? 'Seu orçamento passa da renda em ' + brl(-sobra) + '. Corte algo antes que vire dívida.'
+    : (pct > 90 ? 'Quase tudo comprometido: qualquer imprevisto vira dívida. Tente deixar pelo menos 10% livres.' : '');
+  var nomes = ['Moradia', 'Alimentação', 'Transporte', 'Saúde', 'Lazer', 'Dívidas', 'Outros'];
+  $('lista').innerHTML = '';
+  valores.map(function (v, i) { return [nomes[i], v]; }).filter(function (p) { return p[1] > 0; }).sort(function (a, b) { return b[1] - a[1]; }).forEach(function (p) {
+    var row = document.createElement('div');
+    row.style.cssText = 'display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding:6px 0';
+    row.innerHTML = '<span></span><span></span>';
+    row.children[0].textContent = p[0];
+    row.children[1].textContent = brl(p[1]) + ' · ' + (renda > 0 ? Math.round((p[1] / renda) * 100) : 0) + '%';
+    $('lista').appendChild(row);
+  });
+}
+document.querySelectorAll('.cat, #renda').forEach(function (el) {
+  el.addEventListener('input', calc);
+  el.addEventListener('change', calc);
+});
+calc();
+
+</script>
+</body>
+</html>
