@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de assinaturas - quanto você paga por ano</title>
+<meta name="description" content="Descubra quanto suas assinaturas custam por ano - e quanto elas virariam se você investisse esse valor todo mês. Streaming, apps, academia e mais.">
+<link rel="canonical" href="https://p3dr-dev.github.io/painel-financeiro/ferramentas/assinaturas.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de assinaturas - quanto você paga por ano">
+<meta property="og:description" content="Descubra quanto suas assinaturas custam por ano - e quanto elas virariam se você investisse esse valor todo mês. Streaming, apps, academia e mais.">
+<meta property="og:url" content="https://p3dr-dev.github.io/painel-financeiro/ferramentas/assinaturas.html">
+<meta property="og:image" content="https://p3dr-dev.github.io/painel-financeiro/assets/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Calculadora de assinaturas: quanto você paga por ano",
+  "url": "https://p3dr-dev.github.io/painel-financeiro/ferramentas/assinaturas.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "description": "Descubra quanto suas assinaturas custam por ano - e quanto elas virariam se você investisse esse valor todo mês. Streaming, apps, academia e mais.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "BRL"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Painel Financeiro"
+  }
+}
+</script>
+<style>
+  :root { --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --text:#e6e8ee; --muted:#9aa3b2; --green:#2ecc71; --red:#e74c3c; --accent:#4f8cff; --border:#2a2f3a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: clamp(26px, 4vw, 36px); line-height:1.15; margin: 8px 0 12px; }
+  h2 { margin-top: 34px; font-size: 21px; }
+  .lead { color: var(--muted); font-size: 17px; }
+  .calc { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin: 24px 0; }
+  .calc label { display:block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; text-transform: uppercase; letter-spacing: .05em; }
+  .calc input, .calc select { width:100%; background: var(--panel2); border:1px solid var(--border); color:var(--text); border-radius: 10px; padding: 10px 12px; font-size: 16px; }
+  .row { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+  .result { display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 18px; }
+  .res { background: var(--panel2); border:1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+  .res .k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .res .v { font-size: 22px; font-weight: 800; margin-top: 4px; }
+  .res .v.green { color: var(--green); }
+  .res .v.accent { color: var(--accent); }
+  .bar-bg { height: 10px; background: var(--panel2); border-radius: 999px; overflow: hidden; margin-top: 14px; border:1px solid var(--border); }
+  .bar-fill { height: 100%; background: var(--green); border-radius: 999px; width: 0; transition: width .25s; }
+  table { width:100%; border-collapse: collapse; font-size: 14px; margin-top: 16px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-size: 12px; text-transform: uppercase; font-weight: 500; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  .cta-card { background: linear-gradient(135deg, rgba(79,140,255,.12), rgba(46,204,113,.08)); border:1px solid var(--border); border-radius: 16px; padding: 20px; margin: 34px 0 10px; }
+  .btn { display:inline-block; background:#3670d8; color:#fff; text-decoration:none; padding: 12px 22px; border-radius: 10px; font-weight: 700; margin-top: 8px; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .note { background: var(--panel); border-left: 3px solid var(--accent); border-radius: 8px; padding: 12px 14px; margin: 18px 0; color: var(--muted); font-size: 14px; }
+  .faq details { background: var(--panel); border:1px solid var(--border); border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; }
+  .faq summary { cursor: pointer; font-weight: 600; }
+  .faq p { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+  footer { border-top: 1px solid var(--border); margin-top: 40px; padding-top: 20px; color: var(--muted); font-size: 13px; text-align:center; }
+  small a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<p><small><a href="../index.html">Início</a> › Ferramentas grátis</small></p>
+<h1>Calculadora de assinaturas: quanto você paga por ano</h1>
+<p class="lead">Assinatura é o gasto que ninguém soma. Some as suas aqui e veja o custo real no ano - e no que ele viraria se fosse investido.</p>
+
+<div class="calc">
+
+<div class="row">
+  <div><label for="s0">Streaming de vídeo (R$)</label><input id="s0" class="sub" type="number" min="0" step="0.1" value="39.9"></div>
+  <div><label for="s1">Streaming de música (R$)</label><input id="s1" class="sub" type="number" min="0" step="0.1" value="21.9"></div>
+  <div><label for="s2">Apps e armazenamento (R$)</label><input id="s2" class="sub" type="number" min="0" step="0.1" value="19.9"></div>
+  <div><label for="s3">Academia (R$)</label><input id="s3" class="sub" type="number" min="0" step="0.1" value="119.9"></div>
+  <div><label for="s4">Softwares e IA (R$)</label><input id="s4" class="sub" type="number" min="0" step="0.1" value="29.9"></div>
+  <div><label for="s5">Outras assinaturas (R$)</label><input id="s5" class="sub" type="number" min="0" step="0.1" value="0"></div>
+</div>
+<div class="result">
+  <div class="res"><div class="k">Por mês</div><div class="v" id="mes">-</div></div>
+  <div class="res"><div class="k">Por ano</div><div class="v" id="ano" style="color:var(--red)">-</div></div>
+  <div class="res"><div class="k">Investido por 10 anos</div><div class="v green" id="futuro">-</div></div>
+</div>
+<p class="muted" id="extra" style="margin:10px 0 0"></p>
+
+</div>
+
+
+<h2>Por que assinatura pesa tanto</h2>
+<p>Cada uma parece pequena (R$ 20, R$ 30). Juntas, costumam passar de R$ 200/mês - mais de R$ 2.400/ano, sem nenhuma decisão consciente. É o gasto que cresce sozinho: entra fácil, sai difícil.</p>
+<h2>Como auditar em 10 minutos</h2>
+<ol>
+  <li>Abra a fatura do cartão e sublinhe todo gasto que se repete.</li>
+  <li>Para cada um, pergunte: <em>usei nos últimos 30 dias?</em> Se não, cancele hoje.</li>
+  <li>Compare planos anuais: muitas assinaturas dão 15-20% de desconto no anual - se você vai continuar usando, vale.</li>
+  <li>Compartilhe família/duo quando o serviço permitir.</li>
+  <li>Revise a cada 3 meses - assinatura que você esqueceu é a que mais custa.</li>
+</ol>
+<div class="note">A projeção de 10 anos usa um cenário de 0,8% ao mês de rendimento - só para dar ordem de grandeza, não é promessa. Veja o que cada taxa faz na <a href="juros-compostos.html">calculadora de juros compostos</a>.</div>
+<div class="faq">
+<details><summary>Cancelar tudo é o objetivo?</summary><p>Não. O objetivo é só pagar pelo que você usa. Uma assinatura de R$ 30 usada todo dia vale mais que uma de R$ 10 parada.</p></details>
+<details><summary>Onde vejo tudo o que assino?</summary><p>Fatura do cartão + extrato da conta. Se você anota os gastos no painel, filtre por categoria e veja a lista pronta - leia o artigo <a href="../artigos/assinaturas-esquecidas.html">assinaturas esquecidas</a>.</p></details>
+</div>
+
+
+<div class="cta-card">
+  <p><strong>Quer controlar gastos, orçamentos e metas num painel único?</strong> O Painel Financeiro Pessoal roda no navegador, funciona offline e não pede cadastro.</p>
+  <a class="btn" href="https://pay.hotmart.com/V108981642F?src=ferramenta-assinaturas">Quero o painel - R$ 27,90</a>
+  <p class="muted" style="margin-bottom:0">Prefere ver antes? <a href="../demo.html">Teste a demo grátis</a>.</p>
+</div>
+
+<footer>Ferramenta gratuita do <a href="../index.html">Painel Financeiro Pessoal</a> · cálculos feitos no seu navegador, nada é enviado para servidores</footer>
+</div>
+<script>
+function brl(v) { return 'R$ ' + v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+var $ = function (id) { return document.getElementById(id); };
+function calc() {
+  var total = 0;
+  Array.from(document.querySelectorAll('.sub')).forEach(function (el) { total += parseFloat(el.value) || 0; });
+  var ano = total * 12;
+  var i = 0.008; // cenário de 0,8% ao mês
+  var n = 120;
+  var futuro = total > 0 ? total * ((Math.pow(1 + i, n) - 1) / i) : 0;
+  $('mes').textContent = brl(total);
+  $('ano').textContent = brl(ano);
+  $('futuro').textContent = brl(futuro);
+  var maior = 0, maiorValor = 0;
+  Array.from(document.querySelectorAll('.sub')).forEach(function (el) {
+    var v = parseFloat(el.value) || 0;
+    if (v > maiorValor) { maiorValor = v; maior = el.previousElementSibling.textContent.replace(' (R$)', ''); }
+  });
+  $('extra').textContent = maiorValor > 0 ? 'A maior é ' + maior + ' (' + brl(maiorValor) + '/mês, ' + brl(maiorValor * 12) + '/ano). Cortar só ela libera ' + brl(maiorValor * 12) + ' por ano.' : '';
+}
+document.querySelectorAll('.sub').forEach(function (el) {
+  el.addEventListener('input', calc);
+  el.addEventListener('change', calc);
+});
+calc();
+
+</script>
+</body>
+</html>
