@@ -27,7 +27,8 @@
   h1 { font-size: 22px; margin: 0; }
   .month-nav { display: flex; align-items: center; gap: 8px; }
   .month-nav button { background: var(--panel2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 6px 12px; cursor: pointer; font-size: 14px; }
-  .month-nav .label { min-width: 150px; text-align: center; font-weight: 600; text-transform: capitalize; }
+  .month-nav .label { min-width: 150px; text-align: center; font-weight: 600; }
+  .month-nav .label::first-letter { text-transform: uppercase; }
   .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 20px; }
   .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
   .card .k { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
@@ -242,8 +243,9 @@
     if (!entries.length) return;
     var max = entries[0][1] || 1;
     var colors = ['#4f8cff', '#2ecc71', '#e74c3c', '#f1c40f', '#9b59b6', '#1abc9c'];
-    var left = 8, gap = 10;
-    var bw = (w - left * 2 - gap * (entries.length - 1)) / entries.length;
+    var gap = 10;
+    var bw = Math.min(64, (w - 16 - gap * (entries.length - 1)) / entries.length);
+    var left = (w - (bw * entries.length + gap * (entries.length - 1))) / 2;
     var style = getComputedStyle(document.documentElement);
     entries.forEach(function (e, i) {
       var bh = Math.max(4, (e[1] / max) * (h - 40));
@@ -256,6 +258,8 @@
       ctx.font = '10px system-ui';
       ctx.textAlign = 'center';
       ctx.fillText(e[0].slice(0, 9), x + bw / 2, h - 8);
+      ctx.fillStyle = style.getPropertyValue('--text');
+      ctx.fillText(fmt(e[1]), x + bw / 2, h - 34 - bh);
     });
   }
 
