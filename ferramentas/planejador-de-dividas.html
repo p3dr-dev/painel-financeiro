@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planejador de dívidas - quando você vai quitar tudo</title>
+<meta name="description" content="Junte suas dívidas (cartão, empréstimo, parcelado) e veja em quanto tempo você quita tudo, quanto paga de juros e o efeito de um pagamento extra por mês.">
+<link rel="canonical" href="https://p3dr-dev.github.io/painel-financeiro/ferramentas/planejador-de-dividas.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Planejador de dívidas - quando você vai quitar tudo">
+<meta property="og:description" content="Junte suas dívidas (cartão, empréstimo, parcelado) e veja em quanto tempo você quita tudo, quanto paga de juros e o efeito de um pagamento extra por mês.">
+<meta property="og:url" content="https://p3dr-dev.github.io/painel-financeiro/ferramentas/planejador-de-dividas.html">
+<meta property="og:image" content="https://p3dr-dev.github.io/painel-financeiro/assets/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Planejador de dívidas: quando você quita tudo",
+  "url": "https://p3dr-dev.github.io/painel-financeiro/ferramentas/planejador-de-dividas.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "description": "Junte suas dívidas (cartão, empréstimo, parcelado) e veja em quanto tempo você quita tudo, quanto paga de juros e o efeito de um pagamento extra por mês.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "BRL"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Painel Financeiro"
+  }
+}
+</script>
+<style>
+  :root { --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --text:#e6e8ee; --muted:#9aa3b2; --green:#2ecc71; --red:#e74c3c; --accent:#4f8cff; --border:#2a2f3a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: clamp(26px, 4vw, 36px); line-height:1.15; margin: 8px 0 12px; }
+  h2 { margin-top: 34px; font-size: 21px; }
+  .lead { color: var(--muted); font-size: 17px; }
+  .calc { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin: 24px 0; }
+  .calc label { display:block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; text-transform: uppercase; letter-spacing: .05em; }
+  .calc input, .calc select { width:100%; background: var(--panel2); border:1px solid var(--border); color:var(--text); border-radius: 10px; padding: 10px 12px; font-size: 16px; }
+  .row { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+  .result { display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 18px; }
+  .res { background: var(--panel2); border:1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+  .res .k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .res .v { font-size: 22px; font-weight: 800; margin-top: 4px; }
+  .res .v.green { color: var(--green); }
+  .res .v.accent { color: var(--accent); }
+  .bar-bg { height: 10px; background: var(--panel2); border-radius: 999px; overflow: hidden; margin-top: 14px; border:1px solid var(--border); }
+  .bar-fill { height: 100%; background: var(--green); border-radius: 999px; width: 0; transition: width .25s; }
+  table { width:100%; border-collapse: collapse; font-size: 14px; margin-top: 16px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-size: 12px; text-transform: uppercase; font-weight: 500; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  .cta-card { background: linear-gradient(135deg, rgba(79,140,255,.12), rgba(46,204,113,.08)); border:1px solid var(--border); border-radius: 16px; padding: 20px; margin: 34px 0 10px; }
+  .btn { display:inline-block; background:#3670d8; color:#fff; text-decoration:none; padding: 12px 22px; border-radius: 10px; font-weight: 700; margin-top: 8px; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .note { background: var(--panel); border-left: 3px solid var(--accent); border-radius: 8px; padding: 12px 14px; margin: 18px 0; color: var(--muted); font-size: 14px; }
+  .faq details { background: var(--panel); border:1px solid var(--border); border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; }
+  .faq summary { cursor: pointer; font-weight: 600; }
+  .faq p { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+  footer { border-top: 1px solid var(--border); margin-top: 40px; padding-top: 20px; color: var(--muted); font-size: 13px; text-align:center; }
+  small a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<p><small><a href="../index.html">Início</a> › Ferramentas grátis</small></p>
+<h1>Planejador de dívidas: quando você quita tudo</h1>
+<p class="lead">Liste até 3 dívidas com saldo, juros e pagamento - veja o tempo até a última parcela e quanto o pagamento extra economiza.</p>
+
+<div class="calc">
+
+<form class="calc" id="formDividas" style="background:transparent;border:0;padding:0;margin:0">
+<table style="margin-top:0">
+  <thead><tr><th>Dívida</th><th class="num">Saldo (R$)</th><th class="num">Juros %/mês</th><th class="num">Pago/mês (R$)</th></tr></thead>
+  <tbody>
+    <tr><td>Cartão</td><td><input class="saldo" type="number" min="0" step="100" value="2000"></td><td><input class="taxa" type="number" min="0" step="0.1" value="12.5"></td><td><input class="pag" type="number" min="0" step="50" value="300"></td></tr>
+    <tr><td>Empréstimo</td><td><input class="saldo" type="number" min="0" step="100" value="5000"></td><td><input class="taxa" type="number" min="0" step="0.1" value="3"></td><td><input class="pag" type="number" min="0" step="50" value="400"></td></tr>
+    <tr><td>Parcelado</td><td><input class="saldo" type="number" min="0" step="100" value="1200"></td><td><input class="taxa" type="number" min="0" step="0.1" value="2"></td><td><input class="pag" type="number" min="0" step="50" value="150"></td></tr>
+  </tbody>
+</table>
+<label for="extra">Pagamento extra por mês (R$, vai para a dívida de maior juros)</label>
+<input id="extra" type="number" min="0" step="50" value="200">
+<div class="result">
+  <div class="res"><div class="k">Tempo até quitar tudo</div><div class="v accent" id="tempo">-</div></div>
+  <div class="res"><div class="k">Juros pagos</div><div class="v" id="juros" style="color:var(--red)">-</div></div>
+  <div class="res"><div class="k">Total pago</div><div class="v" id="total">-</div></div>
+</div>
+<p class="muted" id="extraTxt" style="margin:10px 0 0"></p>
+<p class="muted" id="aviso" style="margin:6px 0 0;color:var(--red)"></p>
+</form>
+
+</div>
+
+
+<h2>Avalanche: atacar a dívida mais cara primeiro</h2>
+<p>O pagamento extra vai para a dívida de <strong>maior juros</strong> - matematicamente, é o que economiza mais dinheiro. Quando ela acaba, o valor dela se soma ao extra e a próxima cai mais rápido (efeito bola de neve).</p>
+<h2>O que fazer com o resultado</h2>
+<ol>
+  <li>Se o tempo parece eterno: o problema quase sempre é o cartão/rotativo. <a href="divida-cartao.html">Simule a dívida do cartão</a> e veja o efeito de 100 reais a mais.</li>
+  <li>Renegociar taxa é o atalho: trocar 12,5% por 3% ao mês muda mais que qualquer corte de gasto.</li>
+  <li>Não use o extra em dívida de juros baixo (financiamento) enquanto existir cartão pagando juros altos.</li>
+</ol>
+<div class="note">Simulação com juros mensais simples sobre o saldo devedor e pagamentos fixos. Não substitui o extrato do banco nem recomendação profissional.</div>
+
+
+<div class="cta-card">
+  <p><strong>Quer controlar gastos, orçamentos e metas num painel único?</strong> O Painel Financeiro Pessoal roda no navegador, funciona offline e não pede cadastro.</p>
+  <a class="btn" href="https://pay.hotmart.com/V108981642F?src=ferramenta-planejador-de-dividas">Quero o painel - R$ 27,90</a>
+  <p class="muted" style="margin-bottom:0">Prefere ver antes? <a href="../demo.html">Teste a demo grátis</a>.</p>
+</div>
+
+<footer>Ferramenta gratuita do <a href="../index.html">Painel Financeiro Pessoal</a> · cálculos feitos no seu navegador, nada é enviado para servidores</footer>
+</div>
+<script>
+function brl(v) { return 'R$ ' + v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+var $ = function (id) { return document.getElementById(id); };
+function ler() {
+  var rows = [];
+  var saldos = document.querySelectorAll('.saldo'), taxas = document.querySelectorAll('.taxa'), pags = document.querySelectorAll('.pag');
+  for (var k = 0; k < saldos.length; k++) {
+    rows.push({ saldo: parseFloat(saldos[k].value) || 0, taxa: (parseFloat(taxas[k].value) || 0) / 100, pag: parseFloat(pags[k].value) || 0 });
+  }
+  return rows.filter(function (r) { return r.saldo > 0; });
+}
+function simular(rows, extra) {
+  var rs = rows.map(function (r) { return { saldo: r.saldo, taxa: r.taxa, pag: r.pag }; });
+  var meses = 0, juros = 0, pago = 0;
+  while (meses < 1200 && rs.some(function (r) { return r.saldo > 0.005; })) {
+    var ativos = rs.filter(function (r) { return r.saldo > 0.005; });
+    // se o pagamento total nem cobre os juros do mês, nunca quita
+    var jurosMes = 0, pagMes = extra;
+    ativos.forEach(function (r) { jurosMes += r.saldo * r.taxa; pagMes += Math.min(r.pag, r.saldo * (1 + r.taxa)); });
+    if (pagMes <= jurosMes) return null;
+    // juros
+    rs.forEach(function (r) { if (r.saldo > 0.005) { var j = r.saldo * r.taxa; juros += j; r.saldo += j; } });
+    // pagamentos mínimos
+    rs.forEach(function (r) { if (r.saldo > 0.005) { var p = Math.min(r.pag, r.saldo); r.saldo -= p; pago += p; } });
+    // extra no de maior taxa
+    var sobra = extra;
+    rs.slice().sort(function (a, b) { return b.taxa - a.taxa; }).forEach(function (r) {
+      if (sobra > 0.005 && r.saldo > 0.005) { var p2 = Math.min(sobra, r.saldo); r.saldo -= p2; sobra -= p2; pago += p2; }
+    });
+    meses++;
+  }
+  if (meses >= 1200) return null;
+  return { meses: meses, juros: juros, pago: pago };
+}
+function tempoFmt(m) {
+  var anos = Math.floor(m / 12), meses = m % 12, t = '';
+  if (anos) t += anos + (anos === 1 ? ' ano' : ' anos');
+  if (meses) t += (t ? ' e ' : '') + meses + (meses === 1 ? ' mês' : ' meses');
+  return t || 'agora';
+}
+function calc() {
+  var rows = ler();
+  var extra = parseFloat($('extra').value) || 0;
+  var r = rows.length ? simular(rows, extra) : { meses: 0, juros: 0, pago: 0 };
+  if (!r) {
+    $('tempo').textContent = 'nunca';
+    $('juros').textContent = '-'; $('total').textContent = '-';
+    $('aviso').textContent = 'Com esses pagamentos a dívida cresce (juros maiores que o que você paga). Aumente o pagamento de alguma linha ou renegocie a taxa.';
+    $('extraTxt').textContent = '';
+    return;
+  }
+  $('aviso').textContent = '';
+  $('tempo').textContent = tempoFmt(r.meses);
+  $('juros').textContent = brl(r.juros);
+  $('total').textContent = brl(r.pago);
+  var semExtra = simular(rows, 0);
+  $('extraTxt').textContent = (extra > 0 && semExtra) ? 'Sem o extra: ' + tempoFmt(semExtra.meses) + ' e ' + brl(semExtra.juros) + ' de juros. Você economiza ' + brl(semExtra.juros - r.juros) + ' e ' + tempoFmt(Math.max(0, semExtra.meses - r.meses)) + '.' : '';
+}
+document.querySelectorAll('.saldo, .taxa, .pag, #extra').forEach(function (el) {
+  el.addEventListener('input', calc);
+  el.addEventListener('change', calc);
+});
+calc();
+
+</script>
+</body>
+</html>
