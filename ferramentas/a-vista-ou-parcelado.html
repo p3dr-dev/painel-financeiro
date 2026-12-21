@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>À vista com desconto ou parcelado? Calculadora</title>
+<meta name="description" content="Compare pagar à vista com desconto ou parcelado: veja o total de cada opção e a taxa de juros escondida no parcelamento - mesmo quando ele diz 'sem juros'.">
+<link rel="canonical" href="https://p3dr-dev.github.io/painel-financeiro/ferramentas/a-vista-ou-parcelado.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="À vista com desconto ou parcelado? Calculadora">
+<meta property="og:description" content="Compare pagar à vista com desconto ou parcelado: veja o total de cada opção e a taxa de juros escondida no parcelamento - mesmo quando ele diz 'sem juros'.">
+<meta property="og:url" content="https://p3dr-dev.github.io/painel-financeiro/ferramentas/a-vista-ou-parcelado.html">
+<meta property="og:image" content="https://p3dr-dev.github.io/painel-financeiro/assets/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "À vista com desconto ou parcelado?",
+  "url": "https://p3dr-dev.github.io/painel-financeiro/ferramentas/a-vista-ou-parcelado.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "description": "Compare pagar à vista com desconto ou parcelado: veja o total de cada opção e a taxa de juros escondida no parcelamento - mesmo quando ele diz 'sem juros'.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "BRL"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Painel Financeiro"
+  }
+}
+</script>
+<style>
+  :root { --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --text:#e6e8ee; --muted:#9aa3b2; --green:#2ecc71; --red:#e74c3c; --accent:#4f8cff; --border:#2a2f3a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: clamp(26px, 4vw, 36px); line-height:1.15; margin: 8px 0 12px; }
+  h2 { margin-top: 34px; font-size: 21px; }
+  .lead { color: var(--muted); font-size: 17px; }
+  .calc { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin: 24px 0; }
+  .calc label { display:block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; text-transform: uppercase; letter-spacing: .05em; }
+  .calc input, .calc select { width:100%; background: var(--panel2); border:1px solid var(--border); color:var(--text); border-radius: 10px; padding: 10px 12px; font-size: 16px; }
+  .row { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+  .result { display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 18px; }
+  .res { background: var(--panel2); border:1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+  .res .k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .res .v { font-size: 22px; font-weight: 800; margin-top: 4px; }
+  .res .v.green { color: var(--green); }
+  .res .v.accent { color: var(--accent); }
+  .bar-bg { height: 10px; background: var(--panel2); border-radius: 999px; overflow: hidden; margin-top: 14px; border:1px solid var(--border); }
+  .bar-fill { height: 100%; background: var(--green); border-radius: 999px; width: 0; transition: width .25s; }
+  table { width:100%; border-collapse: collapse; font-size: 14px; margin-top: 16px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-size: 12px; text-transform: uppercase; font-weight: 500; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  .cta-card { background: linear-gradient(135deg, rgba(79,140,255,.12), rgba(46,204,113,.08)); border:1px solid var(--border); border-radius: 16px; padding: 20px; margin: 34px 0 10px; }
+  .btn { display:inline-block; background:#3670d8; color:#fff; text-decoration:none; padding: 12px 22px; border-radius: 10px; font-weight: 700; margin-top: 8px; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .note { background: var(--panel); border-left: 3px solid var(--accent); border-radius: 8px; padding: 12px 14px; margin: 18px 0; color: var(--muted); font-size: 14px; }
+  .faq details { background: var(--panel); border:1px solid var(--border); border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; }
+  .faq summary { cursor: pointer; font-weight: 600; }
+  .faq p { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+  footer { border-top: 1px solid var(--border); margin-top: 40px; padding-top: 20px; color: var(--muted); font-size: 13px; text-align:center; }
+  small a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<p><small><a href="../index.html">Início</a> › Ferramentas grátis</small></p>
+<h1>À vista com desconto ou parcelado?</h1>
+<p class="lead">O desconto à vista é bom? O parcelamento 'sem juros' esconde juros? Coloque os números e veja qual opção custa menos.</p>
+
+<div class="calc">
+
+<div class="row">
+  <div>
+    <label for="preco">Preço (R$)</label>
+    <input id="preco" type="number" min="0" step="100" value="1000">
+  </div>
+  <div>
+    <label for="desconto">Desconto à vista (%)</label>
+    <input id="desconto" type="number" min="0" step="1" value="10">
+  </div>
+</div>
+<div class="row">
+  <div>
+    <label for="parcelas">Parcelas</label>
+    <input id="parcelas" type="number" min="1" step="1" value="10">
+  </div>
+  <div>
+    <label for="juros">Juros do parcelamento (% ao mês)</label>
+    <input id="juros" type="number" min="0" step="0.1" value="0">
+  </div>
+</div>
+<div class="result">
+  <div class="res"><div class="k">À vista</div><div class="v green" id="avista">-</div></div>
+  <div class="res"><div class="k">Parcelado</div><div class="v" id="parcelado">-</div></div>
+  <div class="res"><div class="k">Diferença</div><div class="v accent" id="dif">-</div></div>
+</div>
+<p class="muted" id="extra" style="margin:10px 0 0"></p>
+
+</div>
+
+
+<h2>"Sem juros" quase nunca é sem juros</h2>
+<p>Se à vista você paga R$ 900 e parcelado paga R$ 1.000, os R$ 100 de diferença são juros - só não aparecem na etiqueta. A calculadora mostra essa taxa escondida: é o juro que você paga por dividir.</p>
+<h2>Como decidir na hora da compra</h2>
+<ol>
+  <li><strong>Peça sempre o preço à vista</strong> - mesmo que a loja não anuncie desconto, muitas dão.</li>
+  <li><strong>Compare a taxa escondida com o que seu dinheiro rende</strong>: se o parcelamento custa 2% ao mês e seu dinheiro rende 0,8%, é melhor pagar à vista.</li>
+  <li><strong>Nunca parcele o que você não tem</strong> - parcela é dívida com outra roupa.</li>
+  <li><strong>Cuidado com o impulso</strong>: parcela pequena parece barata. Some as parcelas do mês antes de fechar.</li>
+</ol>
+<h2>Leia também</h2>
+<ul>
+  <li><a href="../artigos/compras-por-impulso.html">Compras por impulso: a regra das 24 horas</a></li>
+  <li><a href="../artigos/controle-cartao-credito.html">Controle de cartão de crédito: 4 hábitos</a></li>
+</ul>
+<div class="note">Resultado estimativo; não considera inflação nem outras taxas da loja. Não é recomendação financeira profissional.</div>
+
+
+<div class="cta-card">
+  <p><strong>Quer controlar gastos, orçamentos e metas num painel único?</strong> O Painel Financeiro Pessoal roda no navegador, funciona offline e não pede cadastro.</p>
+  <a class="btn" href="https://pay.hotmart.com/V108981642F?src=ferramenta-a-vista-ou-parcelado">Quero o painel - R$ 27,90</a>
+  <p class="muted" style="margin-bottom:0">Prefere ver antes? <a href="../demo.html">Teste a demo grátis</a>.</p>
+</div>
+
+<footer>Ferramenta gratuita do <a href="../index.html">Painel Financeiro Pessoal</a> · cálculos feitos no seu navegador, nada é enviado para servidores</footer>
+</div>
+<script>
+function brl(v) { return 'R$ ' + v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+var $ = function (id) { return document.getElementById(id); };
+function pv(i, n, parcela) { return i === 0 ? parcela * n : parcela * (1 - Math.pow(1 + i, -n)) / i; }
+function taxaImplicita(alvo, n, parcela) {
+  if (pv(0, n, parcela) <= alvo) return 0;
+  var lo = 0, hi = 1;
+  for (var k = 0; k < 60; k++) {
+    var mid = (lo + hi) / 2;
+    if (pv(mid, n, parcela) > alvo) lo = mid; else hi = mid;
+  }
+  return (lo + hi) / 2;
+}
+function calc() {
+  var preco = parseFloat($('preco').value) || 0;
+  var d = (parseFloat($('desconto').value) || 0) / 100;
+  var n = Math.max(1, parseInt($('parcelas').value, 10) || 1);
+  var i = (parseFloat($('juros').value) || 0) / 100;
+  var avista = preco * (1 - d);
+  var parcela = i > 0 ? preco * i / (1 - Math.pow(1 + i, -n)) : preco / n;
+  var total = parcela * n;
+  $('avista').textContent = brl(avista);
+  $('parcelado').textContent = brl(total) + ' (' + n + 'x ' + brl(parcela) + ')';
+  var dif = total - avista;
+  $('dif').textContent = (dif >= 0 ? brl(dif) : '- ' + brl(-dif));
+  $('dif').style.color = dif >= 0 ? 'var(--green)' : 'var(--red)';
+  if (i === 0 && d > 0) {
+    var ti = taxaImplicita(avista, n, preco / n) * 100;
+    $('extra').textContent = 'O "sem juros" em ' + n + 'x equivale a ' + ti.toFixed(2) + '% ao mês de juros - se o desconto à vista é ' + (d * 100).toFixed(0) + '%, pagar à vista é o melhor negócio.';
+  } else if (i > 0) {
+    $('extra').textContent = dif >= 0 ? 'Com esses juros, pagar à vista economiza ' + brl(dif) + '.' : 'Com esses juros, parcelar sai mais barato.';
+  } else {
+    $('extra').textContent = '';
+  }
+}
+['preco', 'desconto', 'parcelas', 'juros'].forEach(function (id) {
+  $(id).addEventListener('input', calc);
+  $(id).addEventListener('change', calc);
+});
+calc();
+
+</script>
+</body>
+</html>
