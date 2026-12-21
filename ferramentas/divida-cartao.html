@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de dívida do cartão - quando ela acaba</title>
+<meta name="description" content="Simule quanto tempo leva para quitar a dívida do cartão: saldo, taxa do rotativo e pagamento por mês. Veja também quanto de juros você economiza pagando mais.">
+<link rel="canonical" href="https://p3dr-dev.github.io/painel-financeiro/ferramentas/divida-cartao.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de dívida do cartão - quando ela acaba">
+<meta property="og:description" content="Simule quanto tempo leva para quitar a dívida do cartão: saldo, taxa do rotativo e pagamento por mês. Veja também quanto de juros você economiza pagando mais.">
+<meta property="og:url" content="https://p3dr-dev.github.io/painel-financeiro/ferramentas/divida-cartao.html">
+<meta property="og:image" content="https://p3dr-dev.github.io/painel-financeiro/assets/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Calculadora de dívida do cartão de crédito",
+  "url": "https://p3dr-dev.github.io/painel-financeiro/ferramentas/divida-cartao.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "description": "Simule quanto tempo leva para quitar a dívida do cartão: saldo, taxa do rotativo e pagamento por mês. Veja também quanto de juros você economiza pagando mais.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "BRL"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Painel Financeiro"
+  }
+}
+</script>
+<style>
+  :root { --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --text:#e6e8ee; --muted:#9aa3b2; --green:#2ecc71; --red:#e74c3c; --accent:#4f8cff; --border:#2a2f3a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: clamp(26px, 4vw, 36px); line-height:1.15; margin: 8px 0 12px; }
+  h2 { margin-top: 34px; font-size: 21px; }
+  .lead { color: var(--muted); font-size: 17px; }
+  .calc { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin: 24px 0; }
+  .calc label { display:block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; text-transform: uppercase; letter-spacing: .05em; }
+  .calc input, .calc select { width:100%; background: var(--panel2); border:1px solid var(--border); color:var(--text); border-radius: 10px; padding: 10px 12px; font-size: 16px; }
+  .row { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+  .result { display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 18px; }
+  .res { background: var(--panel2); border:1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+  .res .k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .res .v { font-size: 22px; font-weight: 800; margin-top: 4px; }
+  .res .v.green { color: var(--green); }
+  .res .v.accent { color: var(--accent); }
+  .bar-bg { height: 10px; background: var(--panel2); border-radius: 999px; overflow: hidden; margin-top: 14px; border:1px solid var(--border); }
+  .bar-fill { height: 100%; background: var(--green); border-radius: 999px; width: 0; transition: width .25s; }
+  table { width:100%; border-collapse: collapse; font-size: 14px; margin-top: 16px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-size: 12px; text-transform: uppercase; font-weight: 500; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  .cta-card { background: linear-gradient(135deg, rgba(79,140,255,.12), rgba(46,204,113,.08)); border:1px solid var(--border); border-radius: 16px; padding: 20px; margin: 34px 0 10px; }
+  .btn { display:inline-block; background:#3670d8; color:#fff; text-decoration:none; padding: 12px 22px; border-radius: 10px; font-weight: 700; margin-top: 8px; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .note { background: var(--panel); border-left: 3px solid var(--accent); border-radius: 8px; padding: 12px 14px; margin: 18px 0; color: var(--muted); font-size: 14px; }
+  .faq details { background: var(--panel); border:1px solid var(--border); border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; }
+  .faq summary { cursor: pointer; font-weight: 600; }
+  .faq p { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+  footer { border-top: 1px solid var(--border); margin-top: 40px; padding-top: 20px; color: var(--muted); font-size: 13px; text-align:center; }
+  small a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<p><small><a href="../index.html">Início</a> › Ferramentas grátis</small></p>
+<h1>Calculadora de dívida do cartão de crédito</h1>
+<p class="lead">O rotativo do cartão é uma das dívidas mais caras do mundo. Digite o saldo, a taxa e quanto você paga por mês - e veja quando ela termina.</p>
+
+<div class="calc">
+
+<div class="row">
+  <div>
+    <label for="saldo">Saldo devedor (R$)</label>
+    <input id="saldo" type="number" min="0" step="100" value="2000">
+  </div>
+  <div>
+    <label for="taxa">Taxa ao mês (%) - veja na fatura</label>
+    <input id="taxa" type="number" min="0" step="0.1" value="12.5">
+  </div>
+</div>
+<label for="pagamento">Pagamento por mês (R$)</label>
+<input id="pagamento" type="number" min="0" step="50" value="300">
+<div class="result">
+  <div class="res"><div class="k">Tempo até quitar</div><div class="v accent" id="tempo">-</div></div>
+  <div class="res"><div class="k">Juros pagos</div><div class="v" id="juros" style="color:var(--red)">-</div></div>
+  <div class="res"><div class="k">Total pago</div><div class="v" id="total">-</div></div>
+</div>
+<p class="muted" id="aviso" style="margin:10px 0 0"></p>
+<p class="muted" id="extra" style="margin:6px 0 0"></p>
+
+</div>
+
+
+<h2>Por que o cartão é a dívida mais perigosa</h2>
+<p>O rotativo do cartão cobra juros de dois dígitos <strong>por mês</strong> - na prática, mais de 100% ao ano. Uma dívida de R$ 2.000 a 12,5% ao mês, pagando só o mínimo, pode virar R$ 5.000 em um ano. É a primeira dívida a resolver, antes de qualquer investimento.</p>
+<h2>A ordem que funciona</h2>
+<ol>
+  <li><strong>Pare de usar o cartão</strong> até a fatura baixar - pagar a dívida e continuar gastando é enxugar gelo.</li>
+  <li><strong>Negocie com o banco ou a operadora</strong>: desconto de juros costuma existir para pagamento à vista ou parcelado da fatura.</li>
+  <li><strong>Tente portabilidade ou empréstimo mais barato</strong>: trocar uma dívida de 12,5% ao mês por uma de 3% é o melhor "investimento" que existe.</li>
+  <li><strong>Monte uma reserva mínima</strong> depois de quitar, para não voltar ao cartão no primeiro imprevisto.</li>
+</ol>
+<h2>Leia também</h2>
+<ul>
+  <li><a href="../artigos/sair-das-dividas-cartao.html">Sair das dívidas do cartão: plano de 5 passos</a></li>
+  <li><a href="../artigos/portabilidade-de-divida.html">Portabilidade de dívida: troque o crédito caro pelo barato</a></li>
+  <li><a href="../artigos/negociar-dividas.html">Negociar dívidas com o banco</a></li>
+</ul>
+<div class="note">A taxa digitada é uma estimativa: use a taxa real que aparece na sua fatura ou no app do banco. Esta ferramenta não é recomendação financeira profissional.</div>
+
+
+<div class="cta-card">
+  <p><strong>Quer controlar gastos, orçamentos e metas num painel único?</strong> O Painel Financeiro Pessoal roda no navegador, funciona offline e não pede cadastro.</p>
+  <a class="btn" href="https://pay.hotmart.com/V108981642F?src=ferramenta-divida-cartao">Quero o painel - R$ 27,90</a>
+  <p class="muted" style="margin-bottom:0">Prefere ver antes? <a href="../demo.html">Teste a demo grátis</a>.</p>
+</div>
+
+<footer>Ferramenta gratuita do <a href="../index.html">Painel Financeiro Pessoal</a> · cálculos feitos no seu navegador, nada é enviado para servidores</footer>
+</div>
+<script>
+function brl(v) { return 'R$ ' + v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+var $ = function (id) { return document.getElementById(id); };
+function sim(extra) {
+  var saldo = parseFloat($('saldo').value) || 0;
+  var taxa = (parseFloat($('taxa').value) || 0) / 100;
+  var pag = (parseFloat($('pagamento').value) || 0) + extra;
+  if (saldo <= 0) return { meses: 0, juros: 0, pago: 0 };
+  if (pag <= saldo * taxa) return null;
+  var s = saldo, m = 0, juros = 0, pago = 0;
+  while (s > 0.005 && m < 1200) {
+    var j = s * taxa;
+    var paga = Math.min(pag, s + j);
+    s = s + j - paga;
+    juros += j; pago += paga; m++;
+  }
+  return { meses: m, juros: juros, pago: pago };
+}
+function tempoFmt(m) {
+  if (m === 0) return 'quitada';
+  var anos = Math.floor(m / 12), meses = m % 12;
+  var t = '';
+  if (anos) t += anos + (anos === 1 ? ' ano' : ' anos');
+  if (meses) t += (t ? ' e ' : '') + meses + (meses === 1 ? ' mês' : ' meses');
+  return t;
+}
+function calc() {
+  var r = sim(0);
+  if (!r) {
+    $('tempo').textContent = 'nunca';
+    $('juros').textContent = '-';
+    $('total').textContent = '-';
+    $('aviso').textContent = 'Com esse pagamento a dívida cresce: ele é menor que os juros do mês. Aumente o pagamento ou renegocie a taxa.';
+    $('extra').textContent = '';
+    return;
+  }
+  $('tempo').textContent = tempoFmt(r.meses);
+  $('juros').textContent = brl(r.juros);
+  $('total').textContent = brl(r.pago);
+  $('aviso').textContent = (r.juros > r.pago * 0.35) ? 'A maior parte do que você paga são juros: cada R$ 100 a mais por mês encurta muito a dívida.' : '';
+  var r2 = sim(100);
+  $('extra').textContent = r2 ? 'Pagando R$ 100 a mais por mês: ' + tempoFmt(r2.meses) + ' e ' + brl(r.juros - r2.juros) + ' menos de juros.' : '';
+}
+['saldo', 'taxa', 'pagamento'].forEach(function (id) {
+  $(id).addEventListener('input', calc);
+  $(id).addEventListener('change', calc);
+});
+calc();
+
+</script>
+</body>
+</html>
