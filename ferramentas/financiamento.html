@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador de financiamento - Price ou SAC</title>
+<meta name="description" content="Simule financiamento de carro ou imóvel: valor, entrada, taxa e prazo. Compare a parcela e o total pago nas tabelas Price e SAC.">
+<link rel="canonical" href="https://p3dr-dev.github.io/painel-financeiro/ferramentas/financiamento.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Simulador de financiamento - Price ou SAC">
+<meta property="og:description" content="Simule financiamento de carro ou imóvel: valor, entrada, taxa e prazo. Compare a parcela e o total pago nas tabelas Price e SAC.">
+<meta property="og:url" content="https://p3dr-dev.github.io/painel-financeiro/ferramentas/financiamento.html">
+<meta property="og:image" content="https://p3dr-dev.github.io/painel-financeiro/assets/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Simulador de financiamento (Price ou SAC)",
+  "url": "https://p3dr-dev.github.io/painel-financeiro/ferramentas/financiamento.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "description": "Simule financiamento de carro ou imóvel: valor, entrada, taxa e prazo. Compare a parcela e o total pago nas tabelas Price e SAC.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "BRL"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Painel Financeiro"
+  }
+}
+</script>
+<style>
+  :root { --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --text:#e6e8ee; --muted:#9aa3b2; --green:#2ecc71; --red:#e74c3c; --accent:#4f8cff; --border:#2a2f3a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: clamp(26px, 4vw, 36px); line-height:1.15; margin: 8px 0 12px; }
+  h2 { margin-top: 34px; font-size: 21px; }
+  .lead { color: var(--muted); font-size: 17px; }
+  .calc { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin: 24px 0; }
+  .calc label { display:block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; text-transform: uppercase; letter-spacing: .05em; }
+  .calc input, .calc select { width:100%; background: var(--panel2); border:1px solid var(--border); color:var(--text); border-radius: 10px; padding: 10px 12px; font-size: 16px; }
+  .row { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+  .result { display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 18px; }
+  .res { background: var(--panel2); border:1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+  .res .k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .res .v { font-size: 22px; font-weight: 800; margin-top: 4px; }
+  .res .v.green { color: var(--green); }
+  .res .v.accent { color: var(--accent); }
+  .bar-bg { height: 10px; background: var(--panel2); border-radius: 999px; overflow: hidden; margin-top: 14px; border:1px solid var(--border); }
+  .bar-fill { height: 100%; background: var(--green); border-radius: 999px; width: 0; transition: width .25s; }
+  table { width:100%; border-collapse: collapse; font-size: 14px; margin-top: 16px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-size: 12px; text-transform: uppercase; font-weight: 500; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  .cta-card { background: linear-gradient(135deg, rgba(79,140,255,.12), rgba(46,204,113,.08)); border:1px solid var(--border); border-radius: 16px; padding: 20px; margin: 34px 0 10px; }
+  .btn { display:inline-block; background:#3670d8; color:#fff; text-decoration:none; padding: 12px 22px; border-radius: 10px; font-weight: 700; margin-top: 8px; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .note { background: var(--panel); border-left: 3px solid var(--accent); border-radius: 8px; padding: 12px 14px; margin: 18px 0; color: var(--muted); font-size: 14px; }
+  .faq details { background: var(--panel); border:1px solid var(--border); border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; }
+  .faq summary { cursor: pointer; font-weight: 600; }
+  .faq p { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+  footer { border-top: 1px solid var(--border); margin-top: 40px; padding-top: 20px; color: var(--muted); font-size: 13px; text-align:center; }
+  small a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<p><small><a href="../index.html">Início</a> › Ferramentas grátis</small></p>
+<h1>Simulador de financiamento (Price ou SAC)</h1>
+<p class="lead">Quanto fica a parcela e quanto você paga de juros no fim? Digite os números e compare os dois sistemas usados pelos bancos.</p>
+
+<div class="calc">
+
+<div class="row">
+  <div>
+    <label for="valor">Valor do bem (R$)</label>
+    <input id="valor" type="number" min="0" step="1000" value="250000">
+  </div>
+  <div>
+    <label for="entrada">Entrada (R$)</label>
+    <input id="entrada" type="number" min="0" step="1000" value="50000">
+  </div>
+</div>
+<div class="row">
+  <div>
+    <label for="taxa">Taxa (% ao ano)</label>
+    <input id="taxa" type="number" min="0" step="0.1" value="10">
+  </div>
+  <div>
+    <label for="prazo">Prazo (meses)</label>
+    <input id="prazo" type="number" min="1" max="600" step="1" value="360">
+  </div>
+</div>
+<div class="row">
+  <div>
+    <label for="renda">Sua renda mensal (opcional, R$)</label>
+    <input id="renda" type="number" min="0" step="100" value="8000">
+  </div>
+  <div>
+    <label for="sistema">Sistema</label>
+    <select id="sistema">
+      <option value="price" selected>Price - parcela fixa</option>
+      <option value="sac">SAC - parcela que cai</option>
+    </select>
+  </div>
+</div>
+<div class="result">
+  <div class="res"><div class="k" id="kParcela">Parcela</div><div class="v accent" id="parcela">-</div></div>
+  <div class="res"><div class="k">Total pago</div><div class="v" id="total">-</div></div>
+  <div class="res"><div class="k">Total de juros</div><div class="v" id="juros" style="color:var(--red)">-</div></div>
+</div>
+<p class="muted" id="extra" style="margin:10px 0 0"></p>
+
+</div>
+
+
+<h2>Price x SAC: qual escolher</h2>
+<ul>
+  <li><strong>Price</strong>: parcela fixa do começo ao fim. Cabe no orçamento com previsibilidade - mas você paga mais juros no total.</li>
+  <li><strong>SAC</strong>: parcela começa alta e cai. Quita mais rápido e paga menos juros - exige fôlego no início.</li>
+</ul>
+<p>A diferença é grande: no exemplo padrão (R$ 200 mil financiados, 10% ao ano, 360 meses), a SAC economiza mais de R$ 100 mil de juros em relação à Price. A escolha honesta é entre <em>previsibilidade</em> e <em>custo total</em>.</p>
+<h2>Antes de assinar</h2>
+<ol>
+  <li>Compare a taxa com outros bancos - 1 ponto percentual muda dezenas de milhares.</li>
+  <li>Some os custos escondidos: seguro, tarifas, registro e IOF.</li>
+  <li>Mantenha a parcela abaixo de 30% da renda - acima disso, qualquer imprevisto vira dívida.</li>
+  <li>Entrada maior reduz juros - use a calculadora para ver cada R$ 10 mil a mais de entrada.</li>
+</ol>
+<div class="note">Simulação estimativa com taxa mensal = taxa anual / 12 (como os bancos costumam fazer). Custos acessórios não incluídos. Não é recomendação financeira profissional.</div>
+<div class="faq">
+<details><summary>Por que a parcela do SAC começa mais alta?</summary><p>Porque a amortização é constante desde o início (o saldo cai mais rápido), então os juros caem mês a mês - e a parcela junto.</p></details>
+<details><summary>Posso trocar de sistema depois?</summary><p>Em geral não. Mas amortizações extras (com o dinheiro de um FGTS ou 13º) reduzem prazo ou parcela em qualquer um dos sistemas - vale fazer as contas antes.</p></details>
+</div>
+
+
+<div class="cta-card">
+  <p><strong>Quer controlar gastos, orçamentos e metas num painel único?</strong> O Painel Financeiro Pessoal roda no navegador, funciona offline e não pede cadastro.</p>
+  <a class="btn" href="https://pay.hotmart.com/V108981642F?src=ferramenta-financiamento">Quero o painel - R$ 27,90</a>
+  <p class="muted" style="margin-bottom:0">Prefere ver antes? <a href="../demo.html">Teste a demo grátis</a>.</p>
+</div>
+
+<footer>Ferramenta gratuita do <a href="../index.html">Painel Financeiro Pessoal</a> · cálculos feitos no seu navegador, nada é enviado para servidores</footer>
+</div>
+<script>
+function brl(v) { return 'R$ ' + v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+var $ = function (id) { return document.getElementById(id); };
+function calc() {
+  var bem = parseFloat($('valor').value) || 0;
+  var entrada = parseFloat($('entrada').value) || 0;
+  var pv = Math.max(0, bem - entrada);
+  var i = ((parseFloat($('taxa').value) || 0) / 100) / 12;
+  var n = Math.max(1, parseInt($('prazo').value, 10) || 1);
+  var renda = parseFloat($('renda').value) || 0;
+  var sistema = $('sistema').value;
+  var parcela, total, juros, primeira, ultima;
+  if (i === 0) {
+    parcela = pv / n; total = pv; juros = 0; primeira = parcela; ultima = parcela;
+  } else if (sistema === 'price') {
+    parcela = pv * i / (1 - Math.pow(1 + i, -n));
+    total = parcela * n; juros = total - pv; primeira = parcela; ultima = parcela;
+  } else {
+    var amort = pv / n;
+    primeira = amort + pv * i;
+    ultima = amort + amort * i;
+    juros = pv * i * (n + 1) / 2;
+    total = pv + juros;
+    parcela = primeira;
+  }
+  $('kParcela').textContent = sistema === 'sac' ? '1ª parcela' : 'Parcela';
+  $('parcela').textContent = brl(parcela);
+  $('total').textContent = brl(total);
+  $('juros').textContent = brl(juros);
+  var linha = '';
+  if (sistema === 'sac') linha += 'Última parcela: ' + brl(ultima) + '. ';
+  if (renda > 0) linha += 'A primeira parcela compromete ' + Math.round((primeira / renda) * 100) + '% da sua renda -' + (primeira / renda > 0.3 ? ' acima do limite saudável de 30%.' : ' dentro do limite saudável de 30%.');
+  $('extra').textContent = linha;
+}
+['valor', 'entrada', 'taxa', 'prazo', 'renda', 'sistema'].forEach(function (id) {
+  $(id).addEventListener('input', calc);
+  $(id).addEventListener('change', calc);
+});
+calc();
+
+</script>
+</body>
+</html>
