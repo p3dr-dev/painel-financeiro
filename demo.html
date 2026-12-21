@@ -78,7 +78,7 @@
 <body>
 <div class="wrap">
   <div class="demo-banner">
-    <span><strong>Demo grátis</strong> - metas e orçamento por categoria ficam na versão completa.</span>
+    <span><strong>Demo grátis</strong> - começa com dados de exemplo; metas e orçamento por categoria ficam na versão completa.</span>
     <a class="buy" href="https://pay.hotmart.com/V108981642F?src=demo">Quero a versão completa - R$ 27,90</a>
   </div>
   <header>
@@ -144,13 +144,30 @@
   'use strict';
 
   var CATS = ['Moradia', 'Alimentação', 'Transporte', 'Saúde', 'Lazer', 'Educação', 'Compras', 'Contas', 'Salário', 'Outros'];
-  var KEY = 'painel-financas-v1';
+  var KEY = 'painel-demo-v1';
   var state = load();
   var view = new Date(); view.setDate(1);
 
   function load() {
     try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.items)) return s; } catch (e) {}
-    return { items: [], budgets: {}, theme: 'dark' };
+    return { items: exemplos(), budgets: {}, theme: 'dark' };
+  }
+  function exemplos() {
+    var hoje = new Date();
+    function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+    function ex(dia, desc, cat, valor, tipo) {
+      return { id: 'exemplo-' + desc + '-' + dia, date: iso(new Date(hoje.getFullYear(), hoje.getMonth(), Math.min(28, dia))), desc: desc, cat: cat, value: valor, type: tipo };
+    }
+    return [
+      ex(1, 'Salário', 'Salário', 4200, 'in'),
+      ex(2, 'Aluguel', 'Moradia', 1300, 'out'),
+      ex(3, 'Mercado', 'Alimentação', 215.9, 'out'),
+      ex(5, 'Internet', 'Contas', 99.9, 'out'),
+      ex(8, 'Uber', 'Transporte', 64.5, 'out'),
+      ex(10, 'Farmácia', 'Saúde', 48.3, 'out'),
+      ex(12, 'Cinema', 'Lazer', 40, 'out'),
+      ex(15, 'Freela', 'Outros', 350, 'in')
+    ];
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
   function fmt(v) { return (v < 0 ? '-R$ ' : 'R$ ') + Math.abs(v).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
