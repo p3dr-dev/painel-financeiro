@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quanto posso pagar de aluguel? Calculadora pelo seu salário</title>
+<meta name="description" content="Calcule o aluguel máximo que cabe no seu salário: renda líquida, condomínio, contas e o teto de 30% de moradia. Veja o veredito e a renda mínima para o aluguel que você quer.">
+<link rel="canonical" href="https://p3dr-dev.github.io/painel-financeiro/ferramentas/quanto-posso-pagar-de-aluguel.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Quanto posso pagar de aluguel? Calculadora pelo seu salário">
+<meta property="og:description" content="Calcule o aluguel máximo que cabe no seu salário: renda líquida, condomínio, contas e o teto de 30% de moradia. Veja o veredito e a renda mínima para o aluguel que você quer.">
+<meta property="og:url" content="https://p3dr-dev.github.io/painel-financeiro/ferramentas/quanto-posso-pagar-de-aluguel.html">
+<meta property="og:image" content="https://p3dr-dev.github.io/painel-financeiro/assets/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Calculadora de aluguel pelo salário",
+  "url": "https://p3dr-dev.github.io/painel-financeiro/ferramentas/quanto-posso-pagar-de-aluguel.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "description": "Calcule o aluguel máximo que cabe no seu salário: renda líquida, condomínio, contas e o teto de 30% de moradia. Veja o veredito e a renda mínima para o aluguel que você quer.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "BRL"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Painel Financeiro"
+  }
+}
+</script>
+<style>
+  :root { --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --text:#e6e8ee; --muted:#9aa3b2; --green:#2ecc71; --red:#e74c3c; --accent:#4f8cff; --border:#2a2f3a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: clamp(26px, 4vw, 36px); line-height:1.15; margin: 8px 0 12px; }
+  h2 { margin-top: 34px; font-size: 21px; }
+  .lead { color: var(--muted); font-size: 17px; }
+  .calc { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin: 24px 0; }
+  .calc label { display:block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; text-transform: uppercase; letter-spacing: .05em; }
+  .calc input { width:100%; background: var(--panel2); border:1px solid var(--border); color:var(--text); border-radius: 10px; padding: 10px 12px; font-size: 16px; }
+  .row { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+  .result { display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 18px; }
+  .res { background: var(--panel2); border:1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+  .res .k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .res .v { font-size: 22px; font-weight: 800; margin-top: 4px; }
+  .res .v.green { color: var(--green); }
+  .res .v.accent { color: var(--accent); }
+  .res .v.red { color: var(--red); }
+  .bar-bg { height: 10px; background: var(--panel2); border-radius: 999px; overflow: hidden; margin-top: 14px; border:1px solid var(--border); }
+  .bar-fill { height: 100%; background: var(--green); border-radius: 999px; width: 0; transition: width .25s; }
+  .veredito { margin-top: 14px; font-weight: 700; }
+  table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+  th, td { border-bottom: 1px solid var(--border); padding: 8px; text-align: left; }
+  th { color: var(--muted); font-size: 12px; text-transform: uppercase; font-weight: 500; }
+  .muted { color: var(--muted); }
+  .card { background: var(--panel); border:1px solid var(--border); border-radius: 14px; padding: 18px 20px; margin: 24px 0; }
+  .cta { display:inline-block; background:#3670d8; color:#fff; text-decoration:none; padding: 12px 22px; border-radius: 10px; font-weight: 700; margin-top: 12px; }
+  footer { margin-top: 40px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--border); padding-top: 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<p><small><a href="../index.html">Início</a> › <a href="../guia.html">Guia</a> › Ferramentas</small></p>
+<h1>Quanto posso pagar de aluguel?</h1>
+<p class="lead">A regra de 30% é um ponto de partida. Esta calculadora mostra o seu número real: o aluguel máximo com condomínio e contas, o quanto isso representa da renda e a renda mínima para o aluguel que você quer.</p>
+
+<div class="calc">
+  <div class="row">
+    <div><label for="renda">Renda líquida por mês (R$)</label><input id="renda" type="number" min="0" step="100" value="3000"></div>
+    <div><label for="aluguel">Aluguel pretendido (R$)</label><input id="aluguel" type="number" min="0" step="50" value="1100"></div>
+  </div>
+  <div class="row">
+    <div><label for="condominio">Condomínio + IPTU (R$)</label><input id="condominio" type="number" min="0" step="10" value="250"></div>
+    <div><label for="contas">Contas da casa (luz, água, internet) (R$)</label><input id="contas" type="number" min="0" step="10" value="300"></div>
+  </div>
+  <div class="row">
+    <div><label for="teto">Teto de moradia (% da renda)</label><input id="teto" type="number" min="10" max="60" step="1" value="30"></div>
+  </div>
+
+  <div class="result">
+    <div class="res"><div class="k">Moradia total</div><div class="v" id="v-total">-</div><div class="k" id="k-total">-</div></div>
+    <div class="res"><div class="k">Aluguel máximo</div><div class="v accent" id="v-max">-</div><div class="k">pelo teto de moradia</div></div>
+    <div class="res"><div class="k">Renda mínima p/ esse aluguel</div><div class="v" id="v-renda">-</div><div class="k">para caber no teto</div></div>
+  </div>
+  <div class="bar-bg"><div class="bar-fill" id="bar"></div></div>
+  <div class="veredito" id="veredito">-</div>
+</div>
+
+<h2>Como o cálculo funciona</h2>
+<p>O teto de moradia é a renda líquida vezes o percentual escolhido (30% por padrão). Desse teto, subtraímos condomínio, IPTU e contas da casa - o que sobra é o aluguel máximo. É a mesma conta que bancos e imobiliárias usam para aprovar cadastro, só que com o seu controle.</p>
+<table>
+<tr><th>Renda líquida</th><th>Teto 30%</th><th>Aluguel se condo+contas = R$ 550</th></tr>
+<tr><td>R$ 2.000</td><td>R$ 600</td><td>R$ 50</td></tr>
+<tr><td>R$ 3.000</td><td>R$ 900</td><td>R$ 350</td></tr>
+<tr><td>R$ 4.500</td><td>R$ 1.350</td><td>R$ 800</td></tr>
+<tr><td>R$ 6.000</td><td>R$ 1.800</td><td>R$ 1.250</td></tr>
+</table>
+
+<h2>Antes de assinar o contrato</h2>
+<ul>
+  <li><strong>Reserva:</strong> tenha de 3 aluguéis + 1 mês de contas guardados para mudança e imprevistos.</li>
+  <li><strong>Entrada da mudança:</strong> caução (até 3 aluguéis), seguro-fiança, mudança e móveis.</li>
+  <li><strong>Contrato:</strong> leia reajuste, multa e prazo. Veja o guia completo em <a href="../artigos/aluguel-quanto-do-salario.html">quanto do salário pode ir para o aluguel</a>.</li>
+  <li><strong>Nunca pague aluguel no cartão</strong>: você troca um problema por juros de 10-15% ao mês.</li>
+</ul>
+
+<div class="card">
+<p><strong>Saiba para onde vai o resto do salário.</strong> O Painel Financeiro Pessoal lança, soma e mostra o orçamento por categoria - offline no navegador, R$ 27,90 uma vez.</p>
+<a class="cta" href="https://pay.hotmart.com/V108981642F?src=ferramenta-aluguel">Quero o painel - R$ 27,90</a>
+<p class="muted" style="margin-bottom:0">Prefere ver antes? <a href="../demo.html">Teste a demo grátis</a>.</p>
+</div>
+
+<p class="muted">Compartilhe esta ferramenta gratuita: <a href="https://wa.me/?text=Quanto%20posso%20pagar%20de%20aluguel%3F%20https%3A%2F%2Fp3dr-dev.github.io%2Fpainel-financeiro%2Fferramentas%2Fquanto-posso-pagar-de-aluguel.html" rel="noopener">WhatsApp</a> · <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fp3dr-dev.github.io%2Fpainel-financeiro%2Fferramentas%2Fquanto-posso-pagar-de-aluguel.html&text=Quanto%20posso%20pagar%20de%20aluguel%3F" rel="noopener">X</a></p>
+<footer>Ferramenta gratuita do <a href="../index.html">Painel Financeiro Pessoal</a> · cálculos feitos no seu navegador, nada é enviado para servidores</footer>
+</div>
+<script>
+function brl(v) { return 'R$ ' + v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+var $ = function (id) { return document.getElementById(id); };
+// <calc>
+function calcularAluguel(cfg) {
+  var renda = cfg.renda > 0 ? cfg.renda : 0;
+  var moradia = cfg.aluguel + cfg.condominio + cfg.contas;
+  var pct = renda > 0 ? (moradia / renda) * 100 : (moradia > 0 ? 100 : 0);
+  var teto = renda * (cfg.tetoPct / 100);
+  var aluguelMax = Math.max(0, teto - cfg.condominio - cfg.contas);
+  var rendaMinima = cfg.tetoPct > 0 ? moradia / (cfg.tetoPct / 100) : NaN;
+  var veredito = pct <= 30 ? 'confortavel' : (pct <= 35 ? 'atencao' : 'risco');
+  return { moradia: moradia, pct: pct, aluguelMax: aluguelMax, rendaMinima: rendaMinima, veredito: veredito };
+}
+// </calc>
+function calc() {
+  var cfg = {
+    renda: parseFloat($('renda').value) || 0,
+    aluguel: parseFloat($('aluguel').value) || 0,
+    condominio: parseFloat($('condominio').value) || 0,
+    contas: parseFloat($('contas').value) || 0,
+    tetoPct: Math.min(60, Math.max(10, parseFloat($('teto').value) || 30))
+  };
+  var r = calcularAluguel(cfg);
+  $('v-total').textContent = brl(r.moradia);
+  $('k-total').textContent = r.pct.toFixed(1).replace('.', ',') + '% da renda';
+  $('v-max').textContent = brl(r.aluguelMax);
+  $('v-renda').textContent = Number.isFinite(r.rendaMinima) ? brl(r.rendaMinima) : '-';
+  var bar = $('bar');
+  bar.style.width = Math.min(100, r.pct) + '%';
+  bar.style.background = r.veredito === 'confortavel' ? 'var(--green)' : (r.veredito === 'atencao' ? '#f1c40f' : 'var(--red)');
+  var v = $('veredito');
+  if (r.veredito === 'confortavel') { v.textContent = 'Confortável: moradia dentro de 30% da renda.'; v.style.color = 'var(--green)'; }
+  else if (r.veredito === 'atencao') { v.textContent = 'Atenção: entre 30% e 35% - cabe, mas aperta os outros gastos.'; v.style.color = '#f1c40f'; }
+  else { v.textContent = 'Risco: acima de 35% da renda. Um imprevisto vira dívida.'; v.style.color = 'var(--red)'; }
+}
+['renda', 'aluguel', 'condominio', 'contas', 'teto'].forEach(function (id) { $(id).addEventListener('input', calc); $(id).addEventListener('change', calc); });
+calc();
+</script>
+</body>
+</html>
