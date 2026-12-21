@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Álcool ou gasolina? Calculadora que compensa</title>
+<meta name="description" content="Álcool ou gasolina? Informe os preços e o consumo do seu carro: veja o custo por km de cada um e o preço máximo do álcool que ainda compensa.">
+<link rel="canonical" href="https://p3dr-dev.github.io/painel-financeiro/ferramentas/alcool-ou-gasolina.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Álcool ou gasolina? Calculadora que compensa">
+<meta property="og:description" content="Álcool ou gasolina? Informe os preços e o consumo do seu carro: veja o custo por km de cada um e o preço máximo do álcool que ainda compensa.">
+<meta property="og:url" content="https://p3dr-dev.github.io/painel-financeiro/ferramentas/alcool-ou-gasolina.html">
+<meta property="og:image" content="https://p3dr-dev.github.io/painel-financeiro/assets/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Álcool ou gasolina: qual compensa?",
+  "url": "https://p3dr-dev.github.io/painel-financeiro/ferramentas/alcool-ou-gasolina.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "description": "Álcool ou gasolina? Informe os preços e o consumo do seu carro: veja o custo por km de cada um e o preço máximo do álcool que ainda compensa.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "BRL"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Painel Financeiro"
+  }
+}
+</script>
+<style>
+  :root { --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --text:#e6e8ee; --muted:#9aa3b2; --green:#2ecc71; --red:#e74c3c; --accent:#4f8cff; --border:#2a2f3a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: clamp(26px, 4vw, 36px); line-height:1.15; margin: 8px 0 12px; }
+  h2 { margin-top: 34px; font-size: 21px; }
+  .lead { color: var(--muted); font-size: 17px; }
+  .calc { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin: 24px 0; }
+  .calc label { display:block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; text-transform: uppercase; letter-spacing: .05em; }
+  .calc input, .calc select { width:100%; background: var(--panel2); border:1px solid var(--border); color:var(--text); border-radius: 10px; padding: 10px 12px; font-size: 16px; }
+  .row { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+  .result { display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 18px; }
+  .res { background: var(--panel2); border:1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+  .res .k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .res .v { font-size: 22px; font-weight: 800; margin-top: 4px; }
+  .res .v.green { color: var(--green); }
+  .res .v.accent { color: var(--accent); }
+  .bar-bg { height: 10px; background: var(--panel2); border-radius: 999px; overflow: hidden; margin-top: 14px; border:1px solid var(--border); }
+  .bar-fill { height: 100%; background: var(--green); border-radius: 999px; width: 0; transition: width .25s; }
+  table { width:100%; border-collapse: collapse; font-size: 14px; margin-top: 16px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-size: 12px; text-transform: uppercase; font-weight: 500; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  .cta-card { background: linear-gradient(135deg, rgba(79,140,255,.12), rgba(46,204,113,.08)); border:1px solid var(--border); border-radius: 16px; padding: 20px; margin: 34px 0 10px; }
+  .btn { display:inline-block; background:#3670d8; color:#fff; text-decoration:none; padding: 12px 22px; border-radius: 10px; font-weight: 700; margin-top: 8px; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .note { background: var(--panel); border-left: 3px solid var(--accent); border-radius: 8px; padding: 12px 14px; margin: 18px 0; color: var(--muted); font-size: 14px; }
+  .faq details { background: var(--panel); border:1px solid var(--border); border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; }
+  .faq summary { cursor: pointer; font-weight: 600; }
+  .faq p { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+  footer { border-top: 1px solid var(--border); margin-top: 40px; padding-top: 20px; color: var(--muted); font-size: 13px; text-align:center; }
+  small a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<p><small><a href="../index.html">Início</a> › Ferramentas grátis</small></p>
+<h1>Álcool ou gasolina: qual compensa?</h1>
+<p class="lead">A regra dos 70% é só um atalho. Com os preços e o consumo do seu carro, a conta exata leva 5 segundos.</p>
+
+<div class="calc">
+
+<div class="row">
+  <div>
+    <label for="pg">Gasolina (R$/litro)</label>
+    <input id="pg" type="number" min="0" step="0.01" value="6.10">
+  </div>
+  <div>
+    <label for="pe">Álcool/etanol (R$/litro)</label>
+    <input id="pe" type="number" min="0" step="0.01" value="4.10">
+  </div>
+</div>
+<div class="row">
+  <div>
+    <label for="cg">Consumo com gasolina (km/l)</label>
+    <input id="cg" type="number" min="0.1" step="0.1" value="12">
+  </div>
+  <div>
+    <label for="ce">Consumo com álcool (km/l)</label>
+    <input id="ce" type="number" min="0.1" step="0.1" value="8.4">
+  </div>
+</div>
+<div class="result">
+  <div class="res"><div class="k">Custo/km gasolina</div><div class="v" id="ckg">-</div></div>
+  <div class="res"><div class="k">Custo/km álcool</div><div class="v" id="cke">-</div></div>
+  <div class="res"><div class="k">Compensa</div><div class="v green" id="rec">-</div></div>
+</div>
+<p class="muted" id="extra" style="margin:10px 0 0"></p>
+
+</div>
+
+
+<h2>A conta exata (e a regra dos 70%)</h2>
+<p>Compare o <strong>custo por km</strong>: preço do litro ÷ km por litro. O álcool compensa quando <code>preço do álcool ÷ preço da gasolina &lt; consumo com álcool ÷ consumo com gasolina</code>.</p>
+<p>A famosa "regra dos 70%" assume que o carro faz 70% dos km com álcool que faria com gasolina - o que varia por carro. Por isso a regra acerta às vezes e erra em outras: use o consumo real do seu.</p>
+<h2>Onde achar o consumo do seu carro</h2>
+<ul>
+  <li>Manual/fabricante ou etiqueta do Inmetro (programa de eficiência energética).</li>
+  <li>Ou meça você: encha o tanque, zere o parcial, rode até quase vazio, divida km rodados pelos litros abastecidos.</li>
+</ul>
+<h2>Outros fatores que não estão na conta</h2>
+<ul>
+  <li>O etanol costuma render um pouco menos em potência - para a maioria, irrelevante no dia a dia.</li>
+  <li>Abastecer com o mesmo combustível ajuda a medir o consumo de verdade.</li>
+  <li>O preço varia por posto - compare a conta a cada abastecimento, não uma vez por ano.</li>
+</ul>
+<div class="note">Atenção: a troca só compensa quando a diferença é real. Se os custos por km são praticamente iguais, escolha pela conveniência.</div>
+<div class="faq">
+<details><summary>Etanol estraga o carro?</summary><p>Flex foi feito para os dois. O que importa é seguir o recomendado no manual - e não misturar por anos sem medir o consumo.</p></details>
+<details><summary>Por que o consumo muda tanto entre carros?</summary><p>Motor, peso, ar-condicionado e cidade x estrada mudam bastante. Use o seu consumo real quando puder.</p></details>
+</div>
+
+
+<div class="cta-card">
+  <p><strong>Quer controlar gastos, orçamentos e metas num painel único?</strong> O Painel Financeiro Pessoal roda no navegador, funciona offline e não pede cadastro.</p>
+  <a class="btn" href="https://pay.hotmart.com/V108981642F?src=ferramenta-alcool-ou-gasolina">Quero o painel - R$ 27,90</a>
+  <p class="muted" style="margin-bottom:0">Prefere ver antes? <a href="../demo.html">Teste a demo grátis</a>.</p>
+</div>
+
+<footer>Ferramenta gratuita do <a href="../index.html">Painel Financeiro Pessoal</a> · cálculos feitos no seu navegador, nada é enviado para servidores</footer>
+</div>
+<script>
+
+var $ = function (id) { return document.getElementById(id); };
+function brl(v) { return 'R$ ' + v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+function calc() {
+  var pg = parseFloat($('pg').value) || 0;
+  var pe = parseFloat($('pe').value) || 0;
+  var cg = parseFloat($('cg').value) || 0;
+  var ce = parseFloat($('ce').value) || 0;
+  var ckg = cg > 0 ? pg / cg : 0;
+  var cke = ce > 0 ? pe / ce : 0;
+  $('ckg').textContent = brl(ckg);
+  $('cke').textContent = brl(cke);
+  var razao = cg > 0 ? ce / cg : 0.7;
+  var precoMax = pg * razao;
+  var rec = $('rec');
+  if (!ckg || !cke) { rec.textContent = '-'; $('extra').textContent = ''; return; }
+  if (pe <= precoMax) {
+    rec.textContent = 'Álcool';
+    rec.style.color = 'var(--green)';
+    $('extra').textContent = 'Álcool compensa: economia de ' + Math.round((1 - cke / ckg) * 100) + '% por km. O álcool vale até ' + brl(precoMax) + '/litro com esses consumos.';
+  } else {
+    rec.textContent = 'Gasolina';
+    rec.style.color = '#f1c40f';
+    $('extra').textContent = 'Gasolina compensa. O álcool só valeria abaixo de ' + brl(precoMax) + '/litro com esses consumos.';
+  }
+}
+['pg', 'pe', 'cg', 'ce'].forEach(function (id) {
+  $(id).addEventListener('input', calc);
+  $(id).addEventListener('change', calc);
+});
+calc();
+
+</script>
+</body>
+</html>
