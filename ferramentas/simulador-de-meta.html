@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador de meta financeira - quando você chega lá</title>
+<meta name="description" content="Simule uma meta financeira: valor alvo, o que já guardou e aporte por mês. Veja em quanto tempo chega lá e quanto precisa guardar para um prazo.">
+<link rel="canonical" href="https://p3dr-dev.github.io/painel-financeiro/ferramentas/simulador-de-meta.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Simulador de meta financeira - quando você chega lá">
+<meta property="og:description" content="Simule uma meta financeira: valor alvo, o que já guardou e aporte por mês. Veja em quanto tempo chega lá e quanto precisa guardar para um prazo.">
+<meta property="og:url" content="https://p3dr-dev.github.io/painel-financeiro/ferramentas/simulador-de-meta.html">
+<meta property="og:image" content="https://p3dr-dev.github.io/painel-financeiro/assets/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Simulador de meta financeira",
+  "url": "https://p3dr-dev.github.io/painel-financeiro/ferramentas/simulador-de-meta.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "description": "Simule uma meta financeira: valor alvo, o que já guardou e aporte por mês. Veja em quanto tempo chega lá e quanto precisa guardar para um prazo.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "BRL"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Painel Financeiro"
+  }
+}
+</script>
+<style>
+  :root { --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --text:#e6e8ee; --muted:#9aa3b2; --green:#2ecc71; --red:#e74c3c; --accent:#4f8cff; --border:#2a2f3a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: clamp(26px, 4vw, 36px); line-height:1.15; margin: 8px 0 12px; }
+  h2 { margin-top: 34px; font-size: 21px; }
+  .lead { color: var(--muted); font-size: 17px; }
+  .calc { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin: 24px 0; }
+  .calc label { display:block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; text-transform: uppercase; letter-spacing: .05em; }
+  .calc input, .calc select { width:100%; background: var(--panel2); border:1px solid var(--border); color:var(--text); border-radius: 10px; padding: 10px 12px; font-size: 16px; }
+  .row { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+  .result { display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 18px; }
+  .res { background: var(--panel2); border:1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+  .res .k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .res .v { font-size: 22px; font-weight: 800; margin-top: 4px; }
+  .res .v.green { color: var(--green); }
+  .res .v.accent { color: var(--accent); }
+  .bar-bg { height: 10px; background: var(--panel2); border-radius: 999px; overflow: hidden; margin-top: 14px; border:1px solid var(--border); }
+  .bar-fill { height: 100%; background: var(--green); border-radius: 999px; width: 0; transition: width .25s; }
+  table { width:100%; border-collapse: collapse; font-size: 14px; margin-top: 16px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-size: 12px; text-transform: uppercase; font-weight: 500; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  .cta-card { background: linear-gradient(135deg, rgba(79,140,255,.12), rgba(46,204,113,.08)); border:1px solid var(--border); border-radius: 16px; padding: 20px; margin: 34px 0 10px; }
+  .btn { display:inline-block; background:#3670d8; color:#fff; text-decoration:none; padding: 12px 22px; border-radius: 10px; font-weight: 700; margin-top: 8px; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .note { background: var(--panel); border-left: 3px solid var(--accent); border-radius: 8px; padding: 12px 14px; margin: 18px 0; color: var(--muted); font-size: 14px; }
+  .faq details { background: var(--panel); border:1px solid var(--border); border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; }
+  .faq summary { cursor: pointer; font-weight: 600; }
+  .faq p { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+  footer { border-top: 1px solid var(--border); margin-top: 40px; padding-top: 20px; color: var(--muted); font-size: 13px; text-align:center; }
+  small a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<p><small><a href="../index.html">Início</a> › Ferramentas grátis</small></p>
+<h1>Simulador de meta financeira</h1>
+<p class="lead">Meta sem número é desejo. Coloque o valor alvo, o que já guardou e quanto aporta por mês - e veja a data em que você chega lá.</p>
+
+<div class="calc">
+
+<div class="row">
+  <div>
+    <label for="meta">Valor da meta (R$)</label>
+    <input id="meta" type="number" min="0" step="100" value="5000">
+  </div>
+  <div>
+    <label for="guardado">Já guardado (R$)</label>
+    <input id="guardado" type="number" min="0" step="100" value="500">
+  </div>
+</div>
+<div class="row">
+  <div>
+    <label for="aporte">Aporte por mês (R$)</label>
+    <input id="aporte" type="number" min="0" step="50" value="300">
+  </div>
+  <div>
+    <label for="prazo">Prazo desejado (meses)</label>
+    <input id="prazo" type="number" min="1" step="1" value="12">
+  </div>
+</div>
+<div class="result">
+  <div class="res"><div class="k">Tempo com seu aporte</div><div class="v accent" id="tempo">-</div></div>
+  <div class="res"><div class="k">Para o prazo desejado</div><div class="v green" id="necessario">-</div></div>
+  <div class="res"><div class="k">Progresso</div><div class="v" id="pct">-</div></div>
+</div>
+<div class="bar-bg"><div class="bar-fill" id="bar"></div></div>
+
+</div>
+
+
+<h2>O que é uma meta que funciona</h2>
+<p>Meta boa tem 3 coisas: <strong>número</strong> (R$ 5.000), <strong>prazo</strong> (12 meses) e <strong>aporte</strong> (R$ 375/mês). Sem uma delas, vira intenção. Com as três, vira uma conta simples que você acompanha.</p>
+<h2>3 truques que aumentam a chance de chegar lá</h2>
+<ol>
+  <li><strong>Separe a conta</strong>: dinheiro na conta do dia a dia vira gasto. Uma conta ou carteira só para a meta muda tudo.</li>
+  <li><strong>Automatize o aporte</strong>: agendamento no mesmo dia do salário - você não decide todo mês.</li>
+  <li><strong>Revise o progresso 1x por mês</strong>: ajustar o aporte quando um mês falhar vale mais que desistir.</li>
+</ol>
+<div class="note">O simulador não conta rendimentos nem inflação: é uma estimativa conservadora. O <a href="../artigos/investir-para-iniciantes.html">guia de investimentos</a> explica onde deixar o dinheiro da meta.</div>
+<div class="faq">
+<details><summary>Quantas metas ter ao mesmo tempo?</summary><p>Uma ou duas prioritárias. Muitas metas dividem o aporte e nenhuma avança - termine uma reserva de emergência antes de empilhar objetivos.</p></details>
+<details><summary>Meta maior que meu salário?</summary><p>Quebre em etapas: a reserva de emergência primeiro, depois a meta grande. O simulador mostra quanto por mês cada prazo exige.</p></details>
+</div>
+
+
+<div class="cta-card">
+  <p><strong>Quer controlar gastos, orçamentos e metas num painel único?</strong> O Painel Financeiro Pessoal roda no navegador, funciona offline e não pede cadastro.</p>
+  <a class="btn" href="https://pay.hotmart.com/V108981642F?src=ferramenta-simulador-de-meta">Quero o painel - R$ 27,90</a>
+  <p class="muted" style="margin-bottom:0">Prefere ver antes? <a href="../demo.html">Teste a demo grátis</a>.</p>
+</div>
+
+<footer>Ferramenta gratuita do <a href="../index.html">Painel Financeiro Pessoal</a> · cálculos feitos no seu navegador, nada é enviado para servidores</footer>
+</div>
+<script>
+function brl(v) { return 'R$ ' + v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+var $ = function (id) { return document.getElementById(id); };
+function calc() {
+  var meta = parseFloat($('meta').value) || 0;
+  var guardado = parseFloat($('guardado').value) || 0;
+  var aporte = parseFloat($('aporte').value) || 0;
+  var prazo = Math.max(1, parseInt($('prazo').value, 10) || 1);
+  var falta = Math.max(0, meta - guardado);
+  var pct = meta > 0 ? Math.min(100, (guardado / meta) * 100) : 0;
+  $('bar').style.width = pct + '%';
+  $('pct').textContent = Math.round(pct) + '%';
+  if (falta === 0) {
+    $('tempo').textContent = 'Meta atingida!';
+  } else if (aporte > 0) {
+    var m = Math.ceil(falta / aporte);
+    $('tempo').textContent = m + (m === 1 ? ' mês' : ' meses');
+  } else {
+    $('tempo').textContent = '- informe o aporte';
+  }
+  $('necessario').textContent = falta > 0 ? brl(falta / prazo) + '/mês' : 'nada';
+}
+['meta', 'guardado', 'aporte', 'prazo'].forEach(function (id) {
+  $(id).addEventListener('input', calc);
+  $(id).addEventListener('change', calc);
+});
+calc();
+
+</script>
+</body>
+</html>
