@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnóstico financeiro em 1 minuto - teste grátis</title>
+<meta name="description" content="Responda 5 perguntas e descubra o estado das suas finanças: saudável, em risco ou crítico - com os próximos passos certos para cada caso.">
+<link rel="canonical" href="https://p3dr-dev.github.io/painel-financeiro/diagnostico.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Diagnóstico financeiro em 1 minuto">
+<meta property="og:description" content="5 perguntas, um diagnóstico e os próximos passos certos para o seu momento.">
+<meta property="og:url" content="https://p3dr-dev.github.io/painel-financeiro/diagnostico.html">
+<meta property="og:image" content="https://p3dr-dev.github.io/painel-financeiro/assets/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Diagnóstico financeiro em 1 minuto",
+  "url": "https://p3dr-dev.github.io/painel-financeiro/diagnostico.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "description": "Responda 5 perguntas e receba um diagnóstico do seu mês com próximos passos.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "BRL"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Painel Financeiro"
+  }
+}
+</script>
+<style>
+  :root { --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --text:#e6e8ee; --muted:#9aa3b2; --green:#2ecc71; --red:#e74c3c; --accent:#4f8cff; --border:#2a2f3a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: clamp(26px, 4vw, 36px); line-height:1.15; margin: 8px 0 12px; }
+  h2 { margin-top: 34px; font-size: 21px; }
+  .lead { color: var(--muted); font-size: 17px; }
+  .calc { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin: 24px 0; }
+  .calc label { display:block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; text-transform: uppercase; letter-spacing: .05em; }
+  .calc input, .calc select { width:100%; background: var(--panel2); border:1px solid var(--border); color:var(--text); border-radius: 10px; padding: 10px 12px; font-size: 16px; }
+  .row { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+  .result { display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 18px; }
+  .res { background: var(--panel2); border:1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+  .res .k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .res .v { font-size: 22px; font-weight: 800; margin-top: 4px; }
+  .res .v.green { color: var(--green); }
+  .res .v.accent { color: var(--accent); }
+  .bar-bg { height: 10px; background: var(--panel2); border-radius: 999px; overflow: hidden; margin-top: 14px; border:1px solid var(--border); }
+  .bar-fill { height: 100%; background: var(--green); border-radius: 999px; width: 0; transition: width .25s; }
+  table { width:100%; border-collapse: collapse; font-size: 14px; margin-top: 16px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-size: 12px; text-transform: uppercase; font-weight: 500; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  .cta-card { background: linear-gradient(135deg, rgba(79,140,255,.12), rgba(46,204,113,.08)); border:1px solid var(--border); border-radius: 16px; padding: 20px; margin: 34px 0 10px; }
+  .btn { display:inline-block; background:#3670d8; color:#fff; text-decoration:none; padding: 12px 22px; border-radius: 10px; font-weight: 700; margin-top: 8px; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .note { background: var(--panel); border-left: 3px solid var(--accent); border-radius: 8px; padding: 12px 14px; margin: 18px 0; color: var(--muted); font-size: 14px; }
+  .faq details { background: var(--panel); border:1px solid var(--border); border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; }
+  .faq summary { cursor: pointer; font-weight: 600; }
+  .faq p { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+  footer { border-top: 1px solid var(--border); margin-top: 40px; padding-top: 20px; color: var(--muted); font-size: 13px; text-align:center; }
+  small a { color: var(--muted); }
+
+  .q { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; margin: 14px 0; }
+  .q h2 { font-size: 16px; margin: 0 0 10px; }
+  .q label { display: flex; gap: 10px; align-items: center; padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; margin: 6px 0; cursor: pointer; font-size: 15px; }
+  .q label:hover { border-color: var(--accent); }
+  .q input { accent-color: var(--accent); }
+  #resultado { display: none; }
+  .score { font-size: 40px; font-weight: 800; margin: 4px 0; }
+  .nivel { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+  .nivel.ok { background: rgba(46,204,113,.15); color: var(--green); }
+  .nivel.risco { background: rgba(241,196,15,.15); color: #f1c40f; }
+  .nivel.critico { background: rgba(231,76,60,.15); color: var(--red); }
+  ul li { margin: 6px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<p><small><a href="index.html">Início</a> › Diagnóstico grátis</small></p>
+<h1>Diagnóstico financeiro em 1 minuto</h1>
+<p class="lead">5 perguntas, sem cadastro e sem enviar nada para servidor nenhum. No fim você recebe o estado das suas finanças e o próximo passo certo.</p>
+
+<form id="quiz">
+  <div class="q"><h2>1. Você sabe para onde foi seu dinheiro no mês passado?</h2>
+    <label><input type="radio" name="p1" value="2"> Sei exatamente</label>
+    <label><input type="radio" name="p1" value="1"> Mais ou menos</label>
+    <label><input type="radio" name="p1" value="0"> Não faço ideia</label>
+  </div>
+  <div class="q"><h2>2. Como estão suas dívidas?</h2>
+    <label><input type="radio" name="p2" value="2"> Nenhuma</label>
+    <label><input type="radio" name="p2" value="1"> Parcelas sob controle</label>
+    <label><input type="radio" name="p2" value="0"> Cartão, cheque especial ou rotativo</label>
+  </div>
+  <div class="q"><h2>3. Quanto você tem de reserva de emergência?</h2>
+    <label><input type="radio" name="p3" value="2"> 6 meses de gastos ou mais</label>
+    <label><input type="radio" name="p3" value="1"> De 1 a 3 meses</label>
+    <label><input type="radio" name="p3" value="0"> Nada</label>
+  </div>
+  <div class="q"><h2>4. Com que frequência você anota seus gastos?</h2>
+    <label><input type="radio" name="p4" value="2"> Sempre que gasto</label>
+    <label><input type="radio" name="p4" value="1"> De vez em quando</label>
+    <label><input type="radio" name="p4" value="0"> Nunca</label>
+  </div>
+  <div class="q"><h2>5. Sobra dinheiro no fim do mês?</h2>
+    <label><input type="radio" name="p5" value="2"> Na maioria dos meses</label>
+    <label><input type="radio" name="p5" value="1"> Às vezes</label>
+    <label><input type="radio" name="p5" value="0"> Nunca / fecha no vermelho</label>
+  </div>
+  <p class="muted" id="aviso" style="display:none;color:var(--red)">Responda as 5 perguntas para ver o diagnóstico.</p>
+  <button class="btn" type="submit" style="border:0;cursor:pointer">Ver meu diagnóstico</button>
+</form>
+
+<div id="resultado">
+  <div class="calc">
+    <div class="k muted">Sua pontuação</div>
+    <div class="score" id="score">0/10</div>
+    <span class="nivel" id="nivel"></span>
+    <div class="bar-bg"><div class="bar-fill" id="bar"></div></div>
+    <p id="resumo" style="margin-top:14px"></p>
+    <h2>Seus próximos passos</h2>
+    <ul id="passos"></ul>
+  </div>
+  <div class="cta-card">
+    <p><strong>Quer acompanhar tudo isso num lugar só?</strong> O Painel Financeiro Pessoal faz o controle do mês: lançamentos, orçamento por categoria, metas e comparação com o mês anterior - offline, sem cadastro, R$ 27,90 uma vez.</p>
+    <a class="btn" href="https://pay.hotmart.com/V108981642F?src=diagnostico">Quero o painel - R$ 27,90</a>
+    <p class="muted" style="margin-bottom:0"><a href="demo.html">Teste a demo grátis</a> antes - ou <a href="#" id="refazer">refaça o diagnóstico</a>.</p>
+  </div>
+</div>
+
+<footer>Diagnóstico educativo · não é recomendação financeira profissional</footer>
+</div>
+<script>
+var PASSOS = {
+  p1: [{ artigo: 'como-ler-extrato-bancario', titulo: 'Como ler seu extrato em 15 minutos' }, { artigo: 'como-controlar-gastos', titulo: 'Como controlar gastos em 5 passos' }],
+  p2: [{ artigo: 'sair-das-dividas-cartao', titulo: 'Sair das dívidas do cartão: plano de 5 passos' }, { artigo: 'negociar-dividas', titulo: 'Negociar dívidas com o banco' }],
+  p3: [{ artigo: 'reserva-de-emergencia', titulo: 'Reserva de emergência: quanto guardar e onde' }],
+  p4: [{ artigo: 'habitos-financeiros', titulo: 'Hábitos financeiros que duram' }, { artigo: 'organizar-contas-do-mes', titulo: 'Organizar as contas do mês' }],
+  p5: [{ artigo: 'orcamento-mensal', titulo: 'Orçamento mensal em 4 passos' }, { artigo: 'controlar-gastos-sem-planilha', titulo: 'Controlar gastos sem planilha: 3 caminhos' }]
+};
+var FERR = { p3: ['ferramentas/reserva-de-emergencia.html', 'Calculadora de reserva de emergência'], p2: ['ferramentas/divida-cartao.html', 'Calculadora de dívida do cartão'] };
+document.getElementById('quiz').addEventListener('submit', function (ev) {
+  ev.preventDefault();
+  var dados = new FormData(ev.target);
+  var total = 0, faltou = false, resp = {};
+  ['p1', 'p2', 'p3', 'p4', 'p5'].forEach(function (k) {
+    var v = dados.get(k);
+    if (v === null) faltou = true; else { resp[k] = parseInt(v, 10); total += parseInt(v, 10); }
+  });
+  if (faltou) { document.getElementById('aviso').style.display = 'block'; return; }
+  document.getElementById('aviso').style.display = 'none';
+  document.getElementById('score').textContent = total + '/10';
+  var nivel = document.getElementById('nivel');
+  var resumo = document.getElementById('resumo');
+  var bar = document.getElementById('bar');
+  bar.style.width = (total * 10) + '%';
+  if (total >= 8) {
+    nivel.textContent = 'Saudável'; nivel.className = 'nivel ok'; bar.style.background = 'var(--green)';
+    resumo.textContent = 'Você está melhor que a maioria: sabe para onde o dinheiro vai e tem proteção. Agora é otimizar: metas claras e acompanhar a evolução mês a mês.';
+  } else if (total >= 4) {
+    nivel.textContent = 'Em risco'; nivel.className = 'nivel risco'; bar.style.background = '#f1c40f';
+    resumo.textContent = 'Você tem o essencial, mas um imprevisto pode virar dívida. Foque nos pontos mais fracos abaixo - resolver um deles por mês muda o ano.';
+  } else {
+    nivel.textContent = 'Crítico'; nivel.className = 'nivel critico'; bar.style.background = 'var(--red)';
+    resumo.textContent = 'Cada mês sem controle custa caro. Comece pelo passo mais barato e mais rápido: registrar os gastos - o resto fica mais fácil depois.';
+  }
+  var passos = document.getElementById('passos');
+  passos.innerHTML = '';
+  Object.keys(resp).sort(function (a, b) { return resp[a] - resp[b]; }).forEach(function (k) {
+    if (resp[k] >= 2) return;
+    PASSOS[k].forEach(function (p) {
+      var li = document.createElement('li');
+      li.innerHTML = '<a href="artigos/' + p.artigo + '.html"></a>';
+      li.querySelector('a').textContent = p.titulo;
+      passos.appendChild(li);
+    });
+    if (FERR[k]) {
+      var li2 = document.createElement('li');
+      li2.innerHTML = '<a href="' + FERR[k][0] + '"></a>';
+      li2.querySelector('a').textContent = FERR[k][1];
+      passos.appendChild(li2);
+    }
+  });
+  if (!passos.children.length) {
+    var li3 = document.createElement('li');
+    li3.innerHTML = '<a href="artigos/investir-para-iniciantes.html">Investir para iniciantes: onde colocar o que sobra</a>';
+    passos.appendChild(li3);
+  }
+  document.getElementById('resultado').style.display = 'block';
+  document.getElementById('resultado').scrollIntoView({ behavior: 'smooth' });
+});
+document.getElementById('refazer').addEventListener('click', function (ev) {
+  ev.preventDefault();
+  document.getElementById('resultado').style.display = 'none';
+  document.getElementById('quiz').reset();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+</script>
+</body>
+</html>
