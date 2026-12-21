@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de independência financeira - quanto preciso</title>
+<meta name="description" content="Descubra o patrimônio que gera a renda que você quer e em quanto tempo você chega lá com seus aportes. Calculadora grátis no navegador.">
+<link rel="canonical" href="https://p3dr-dev.github.io/painel-financeiro/ferramentas/independencia-financeira.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de independência financeira - quanto preciso">
+<meta property="og:description" content="Descubra o patrimônio que gera a renda que você quer e em quanto tempo você chega lá com seus aportes. Calculadora grátis no navegador.">
+<meta property="og:url" content="https://p3dr-dev.github.io/painel-financeiro/ferramentas/independencia-financeira.html">
+<meta property="og:image" content="https://p3dr-dev.github.io/painel-financeiro/assets/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Calculadora de independência financeira",
+  "url": "https://p3dr-dev.github.io/painel-financeiro/ferramentas/independencia-financeira.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "description": "Descubra o patrimônio que gera a renda que você quer e em quanto tempo você chega lá com seus aportes. Calculadora grátis no navegador.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "BRL"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Painel Financeiro"
+  }
+}
+</script>
+<style>
+  :root { --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --text:#e6e8ee; --muted:#9aa3b2; --green:#2ecc71; --red:#e74c3c; --accent:#4f8cff; --border:#2a2f3a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: clamp(26px, 4vw, 36px); line-height:1.15; margin: 8px 0 12px; }
+  h2 { margin-top: 34px; font-size: 21px; }
+  .lead { color: var(--muted); font-size: 17px; }
+  .calc { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin: 24px 0; }
+  .calc label { display:block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; text-transform: uppercase; letter-spacing: .05em; }
+  .calc input, .calc select { width:100%; background: var(--panel2); border:1px solid var(--border); color:var(--text); border-radius: 10px; padding: 10px 12px; font-size: 16px; }
+  .row { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+  .result { display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 18px; }
+  .res { background: var(--panel2); border:1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+  .res .k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .res .v { font-size: 22px; font-weight: 800; margin-top: 4px; }
+  .res .v.green { color: var(--green); }
+  .res .v.accent { color: var(--accent); }
+  .bar-bg { height: 10px; background: var(--panel2); border-radius: 999px; overflow: hidden; margin-top: 14px; border:1px solid var(--border); }
+  .bar-fill { height: 100%; background: var(--green); border-radius: 999px; width: 0; transition: width .25s; }
+  table { width:100%; border-collapse: collapse; font-size: 14px; margin-top: 16px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-size: 12px; text-transform: uppercase; font-weight: 500; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  .cta-card { background: linear-gradient(135deg, rgba(79,140,255,.12), rgba(46,204,113,.08)); border:1px solid var(--border); border-radius: 16px; padding: 20px; margin: 34px 0 10px; }
+  .btn { display:inline-block; background:#3670d8; color:#fff; text-decoration:none; padding: 12px 22px; border-radius: 10px; font-weight: 700; margin-top: 8px; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .note { background: var(--panel); border-left: 3px solid var(--accent); border-radius: 8px; padding: 12px 14px; margin: 18px 0; color: var(--muted); font-size: 14px; }
+  .faq details { background: var(--panel); border:1px solid var(--border); border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; }
+  .faq summary { cursor: pointer; font-weight: 600; }
+  .faq p { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+  footer { border-top: 1px solid var(--border); margin-top: 40px; padding-top: 20px; color: var(--muted); font-size: 13px; text-align:center; }
+  small a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<p><small><a href="../index.html">Início</a> › Ferramentas grátis</small></p>
+<h1>Calculadora de independência financeira</h1>
+<p class="lead">Quanto você precisa para viver de renda? Informe o gasto mensal desejado e veja o patrimônio alvo e o tempo estimado com seus aportes.</p>
+
+<div class="calc">
+
+<div class="row">
+  <div>
+    <label for="gasto">Gasto mensal desejado (R$)</label>
+    <input id="gasto" type="number" min="0" step="100" value="5000">
+  </div>
+  <div>
+    <label for="retirada">Taxa de retirada (% ao ano)</label>
+    <input id="retirada" type="number" min="0.5" step="0.5" value="4">
+  </div>
+</div>
+<div class="row">
+  <div>
+    <label for="patrimonio">Patrimônio atual (R$)</label>
+    <input id="patrimonio" type="number" min="0" step="1000" value="0">
+  </div>
+  <div>
+    <label for="aporte">Aporte por mês (R$)</label>
+    <input id="aporte" type="number" min="0" step="100" value="1000">
+  </div>
+</div>
+<label for="rendimento">Rendimento esperado (% ao ano)</label>
+<input id="rendimento" type="number" min="0" step="0.5" value="8">
+<div class="result">
+  <div class="res"><div class="k">Patrimônio alvo</div><div class="v accent" id="alvo">-</div></div>
+  <div class="res"><div class="k">Tempo estimado</div><div class="v green" id="tempo">-</div></div>
+  <div class="res"><div class="k">Renda do patrimônio atual</div><div class="v" id="rendaAtual">-</div></div>
+</div>
+<p class="muted" id="extra" style="margin:10px 0 0"></p>
+
+</div>
+
+
+<h2>A conta por trás do número</h2>
+<p>Patrimônio alvo = <strong>gasto anual ÷ taxa de retirada</strong>. Com R$ 5.000/mês (R$ 60.000/ano) e retirada de 4% ao ano, o alvo é R$ 1.500.000 - o patrimônio que, historicamente, sustentaria esse saque sem acabar.</p>
+<p>A taxa de retirada de 4% vem do estudo de Bengen (1994): retirar 4% ao ano de uma carteira diversificada teria sobrevivido aos piores períodos históricos dos EUA por 30 anos ou mais. É referência, não garantia - cenários mais conservadores usam 3 a 3,5%.</p>
+<h2>Premissas importam</h2>
+<ul>
+  <li><strong>Rendimento</strong> é uma hipótese, não uma promessa: 8% ao ano é um cenário otimista para renda fixa e razoável para carteira diversificada.</li>
+  <li><strong>Inflação</strong>: o simulador não corrige os valores. R$ 5.000 hoje valem menos no futuro - some a inflação esperada ao gasto para um número mais realista.</li>
+  <li><strong>Gasto mensal</strong>: use o seu custo de vida real - <a href="../artigos/calcular-custo-de-vida.html">calcule o seu aqui</a>.</li>
+</ul>
+<h2>O caminho importa mais que a data</h2>
+<p>Independência financeira é a consequência de 3 coisas: gastar menos que ganha, investir a diferença e conhecer os números. O <a href="../demo.html">Painel Financeiro Pessoal</a> cuida da parte de conhecer: lançamentos, resumo do mês e evolução por categoria.</p>
+<div class="note">Simulação educativa com juros compostos mensais. Não é recomendação de investimento.</div>
+
+
+<div class="cta-card">
+  <p><strong>Quer controlar gastos, orçamentos e metas num painel único?</strong> O Painel Financeiro Pessoal roda no navegador, funciona offline e não pede cadastro.</p>
+  <a class="btn" href="https://pay.hotmart.com/V108981642F?src=ferramenta-independencia-financeira">Quero o painel - R$ 27,90</a>
+  <p class="muted" style="margin-bottom:0">Prefere ver antes? <a href="../demo.html">Teste a demo grátis</a>.</p>
+</div>
+
+<footer>Ferramenta gratuita do <a href="../index.html">Painel Financeiro Pessoal</a> · cálculos feitos no seu navegador, nada é enviado para servidores</footer>
+</div>
+<script>
+function brl(v) { return 'R$ ' + v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+var $ = function (id) { return document.getElementById(id); };
+function mesesFmt(m) {
+  if (m <= 0) return 'agora';
+  var anos = Math.floor(m / 12), meses = m % 12;
+  var t = '';
+  if (anos) t += anos + (anos === 1 ? ' ano' : ' anos');
+  if (meses) t += (t ? ' e ' : '') + meses + (meses === 1 ? ' mês' : ' meses');
+  return t;
+}
+function simular(gasto, retirada, patrimonio, aporte, rendimento, aporteExtra) {
+  var alvo = gasto * 12 / (retirada / 100);
+  var rm = Math.pow(1 + rendimento / 100, 1 / 12) - 1;
+  var s = patrimonio, m = 0;
+  while (s < alvo - 0.01 && m < 1200) { s = s * (1 + rm) + aporte + aporteExtra; m++; }
+  return { alvo: alvo, meses: s >= alvo - 0.01 ? m : null };
+}
+function calc() {
+  var gasto = parseFloat($('gasto').value) || 0;
+  var retirada = parseFloat($('retirada').value) || 1;
+  var patrimonio = parseFloat($('patrimonio').value) || 0;
+  var aporte = parseFloat($('aporte').value) || 0;
+  var rendimento = parseFloat($('rendimento').value) || 0;
+  var r = simular(gasto, retirada, patrimonio, aporte, rendimento, 0);
+  $('alvo').textContent = brl(r.alvo);
+  $('tempo').textContent = r.meses === null ? 'mais de 100 anos' : mesesFmt(r.meses);
+  var rendaAtual = patrimonio * (retirada / 100) / 12;
+  $('rendaAtual').textContent = brl(rendaAtual) + '/mês';
+  if (r.meses !== null && r.meses > 0) {
+    var r2 = simular(gasto, retirada, patrimonio, aporte, rendimento, 200);
+    $('extra').textContent = r2.meses !== null && r2.meses < r.meses ? 'Aportando R$ 200 a mais por mês: ' + mesesFmt(r2.meses) + ' (economiza ' + mesesFmt(r.meses - r2.meses) + ').' : '';
+  } else if (r.meses === 0) {
+    $('extra').textContent = 'Você já atingiu o patrimônio alvo com essas premissas.';
+  } else $('extra').textContent = '';
+}
+['gasto', 'retirada', 'patrimonio', 'aporte', 'rendimento'].forEach(function (id) {
+  $(id).addEventListener('input', calc);
+  $(id).addEventListener('change', calc);
+});
+calc();
+
+</script>
+</body>
+</html>
