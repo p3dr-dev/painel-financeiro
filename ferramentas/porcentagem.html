@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de porcentagem - desconto, aumento e variação</title>
+<meta name="description" content="Calculadora de porcentagem grátis: quanto é X% de Y, desconto e aumento de preço, variação entre dois valores e porcentagem de um total. Direto no navegador.">
+<link rel="canonical" href="https://p3dr-dev.github.io/painel-financeiro/ferramentas/porcentagem.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de porcentagem - desconto, aumento e variação">
+<meta property="og:description" content="Calculadora de porcentagem grátis: quanto é X% de Y, desconto e aumento de preço, variação entre dois valores e porcentagem de um total. Direto no navegador.">
+<meta property="og:url" content="https://p3dr-dev.github.io/painel-financeiro/ferramentas/porcentagem.html">
+<meta property="og:image" content="https://p3dr-dev.github.io/painel-financeiro/assets/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Calculadora de porcentagem",
+  "url": "https://p3dr-dev.github.io/painel-financeiro/ferramentas/porcentagem.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "description": "Calculadora de porcentagem grátis: quanto é X% de Y, desconto e aumento de preço, variação entre dois valores e porcentagem de um total. Direto no navegador.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "BRL"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Painel Financeiro"
+  }
+}
+</script>
+<style>
+  :root { --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --text:#e6e8ee; --muted:#9aa3b2; --green:#2ecc71; --red:#e74c3c; --accent:#4f8cff; --border:#2a2f3a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: clamp(26px, 4vw, 36px); line-height:1.15; margin: 8px 0 12px; }
+  h2 { margin-top: 34px; font-size: 21px; }
+  .lead { color: var(--muted); font-size: 17px; }
+  .calc { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin: 24px 0; }
+  .calc label { display:block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; text-transform: uppercase; letter-spacing: .05em; }
+  .calc input, .calc select { width:100%; background: var(--panel2); border:1px solid var(--border); color:var(--text); border-radius: 10px; padding: 10px 12px; font-size: 16px; }
+  .row { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+  .result { display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 18px; }
+  .res { background: var(--panel2); border:1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+  .res .k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .res .v { font-size: 22px; font-weight: 800; margin-top: 4px; }
+  .res .v.green { color: var(--green); }
+  .res .v.accent { color: var(--accent); }
+  .bar-bg { height: 10px; background: var(--panel2); border-radius: 999px; overflow: hidden; margin-top: 14px; border:1px solid var(--border); }
+  .bar-fill { height: 100%; background: var(--green); border-radius: 999px; width: 0; transition: width .25s; }
+  table { width:100%; border-collapse: collapse; font-size: 14px; margin-top: 16px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-size: 12px; text-transform: uppercase; font-weight: 500; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  .cta-card { background: linear-gradient(135deg, rgba(79,140,255,.12), rgba(46,204,113,.08)); border:1px solid var(--border); border-radius: 16px; padding: 20px; margin: 34px 0 10px; }
+  .btn { display:inline-block; background:#3670d8; color:#fff; text-decoration:none; padding: 12px 22px; border-radius: 10px; font-weight: 700; margin-top: 8px; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .note { background: var(--panel); border-left: 3px solid var(--accent); border-radius: 8px; padding: 12px 14px; margin: 18px 0; color: var(--muted); font-size: 14px; }
+  .faq details { background: var(--panel); border:1px solid var(--border); border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; }
+  .faq summary { cursor: pointer; font-weight: 600; }
+  .faq p { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+  footer { border-top: 1px solid var(--border); margin-top: 40px; padding-top: 20px; color: var(--muted); font-size: 13px; text-align:center; }
+  small a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<p><small><a href="../index.html">Início</a> › Ferramentas grátis</small></p>
+<h1>Calculadora de porcentagem</h1>
+<p class="lead">As 4 contas de porcentagem que você usa no dia a dia - desconto, aumento, variação e proporção - resolvidas na hora.</p>
+
+<div class="calc">
+
+<div class="row">
+  <div>
+    <label for="pct1">Quanto é</label>
+    <input id="pct1" type="number" step="0.1" value="15">
+  </div>
+  <div>
+    <label for="val1">% de (R$ ou número)</label>
+    <input id="val1" type="number" step="0.01" value="200">
+  </div>
+</div>
+<p class="muted" style="margin:0 0 18px">Resultado: <strong id="out1" style="font-size:18px;color:var(--text)">-</strong></p>
+
+<div class="row">
+  <div>
+    <label for="val2">Um valor de</label>
+    <input id="val2" type="number" step="0.01" value="60">
+  </div>
+  <div>
+    <label for="pct2">corresponde a que % de</label>
+    <input id="pct2" type="number" step="0.1" value="12">
+  </div>
+</div>
+<p class="muted" style="margin:0 0 18px">Total: <strong id="out2" style="font-size:18px;color:var(--text)">-</strong></p>
+
+<div class="row">
+  <div>
+    <label for="de3">De (valor inicial)</label>
+    <input id="de3" type="number" step="0.01" value="100">
+  </div>
+  <div>
+    <label for="para3">Para (valor final)</label>
+    <input id="para3" type="number" step="0.01" value="120">
+  </div>
+</div>
+<p class="muted" style="margin:0 0 18px">Variação: <strong id="out3" style="font-size:18px;color:var(--text)">-</strong></p>
+
+<div class="row">
+  <div>
+    <label for="val4">Valor (R$)</label>
+    <input id="val4" type="number" step="0.01" value="150">
+  </div>
+  <div>
+    <label for="pct4">com ... % de</label>
+    <div style="display:flex;gap:8px">
+      <input id="pct4" type="number" step="0.1" value="10" style="flex:1">
+      <select id="op4" style="max-width:140px" aria-label="Desconto ou aumento">
+        <option value="desc">desconto</option>
+        <option value="aum">aumento</option>
+      </select>
+    </div>
+  </div>
+</div>
+<p class="muted" style="margin:0">Resultado: <strong id="out4" style="font-size:18px;color:var(--text)">-</strong></p>
+
+</div>
+
+
+<h2>As fórmulas, para conferir</h2>
+<ul>
+  <li><strong>X% de Y</strong>: Y × X ÷ 100</li>
+  <li><strong>Y é X% de quanto</strong>: Y ÷ (X ÷ 100)</li>
+  <li><strong>Variação</strong>: (final − inicial) ÷ inicial × 100 - negativo quando caiu</li>
+  <li><strong>Desconto/aumento</strong>: valor × (1 ± X ÷ 100)</li>
+</ul>
+<h2>Usos do dia a dia</h2>
+<ul>
+  <li>Desconto à vista de 10% em R$ 150 → R$ 135 (vale mais que parcelar? veja <a href="a-vista-ou-parcelado.html">à vista ou parcelado</a>).</li>
+  <li>Seu aluguel subiu de R$ 1.400 para R$ 1.512 → variação de 8%.</li>
+  <li>Um item é 15% do seu orçamento de mercado - quanto é isso em reais? Use o <a href="orcamento-por-categoria.html">orçamento por categoria</a>.</li>
+</ul>
+<div class="note">Cálculos feitos no seu navegador - nada é enviado para servidores.</div>
+
+
+<div class="cta-card">
+  <p><strong>Quer controlar gastos, orçamentos e metas num painel único?</strong> O Painel Financeiro Pessoal roda no navegador, funciona offline e não pede cadastro.</p>
+  <a class="btn" href="https://pay.hotmart.com/V108981642F?src=ferramenta-porcentagem">Quero o painel - R$ 27,90</a>
+  <p class="muted" style="margin-bottom:0">Prefere ver antes? <a href="../demo.html">Teste a demo grátis</a>.</p>
+</div>
+
+<footer>Ferramenta gratuita do <a href="../index.html">Painel Financeiro Pessoal</a> · cálculos feitos no seu navegador, nada é enviado para servidores</footer>
+</div>
+<script>
+
+var $ = function (id) { return document.getElementById(id); };
+function num(id) { return parseFloat($(id).value) || 0; }
+function fmt(v) { return v.toLocaleString('pt-BR', { maximumFractionDigits: 2 }); }
+function calc() {
+  $('out1').textContent = fmt(num('pct1') / 100 * num('val1'));
+  var p2 = num('pct2');
+  $('out2').textContent = p2 > 0 ? fmt(num('val2') / (p2 / 100)) : '-';
+  var de = num('de3');
+  $('out3').textContent = de !== 0 ? ((num('para3') - de) / de * 100).toFixed(1).replace('.', ',') + '% (de ' + fmt(de) + ' para ' + fmt(num('para3')) + ')' : '-';
+  var fator = $('op4').value === 'desc' ? 1 - num('pct4') / 100 : 1 + num('pct4') / 100;
+  $('out4').textContent = 'R$ ' + fmt(num('val4') * fator);
+}
+document.querySelectorAll('input, select').forEach(function (el) {
+  el.addEventListener('input', calc);
+  el.addEventListener('change', calc);
+});
+calc();
+
+</script>
+</body>
+</html>
