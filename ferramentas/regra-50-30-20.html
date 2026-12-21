@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora da Regra 50/30/20 - divida sua renda</title>
+<meta name="description" content="Calcule quanto da sua renda deveria ir para necessidades, desejos e poupança com a regra 50/30/20 - e veja quando ela faz sentido ou precisa ser adaptada.">
+<link rel="canonical" href="https://p3dr-dev.github.io/painel-financeiro/ferramentas/regra-50-30-20.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora da Regra 50/30/20 - divida sua renda">
+<meta property="og:description" content="Calcule quanto da sua renda deveria ir para necessidades, desejos e poupança com a regra 50/30/20 - e veja quando ela faz sentido ou precisa ser adaptada.">
+<meta property="og:url" content="https://p3dr-dev.github.io/painel-financeiro/ferramentas/regra-50-30-20.html">
+<meta property="og:image" content="https://p3dr-dev.github.io/painel-financeiro/assets/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Calculadora da regra 50/30/20",
+  "url": "https://p3dr-dev.github.io/painel-financeiro/ferramentas/regra-50-30-20.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "description": "Calcule quanto da sua renda deveria ir para necessidades, desejos e poupança com a regra 50/30/20 - e veja quando ela faz sentido ou precisa ser adaptada.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "BRL"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Painel Financeiro"
+  }
+}
+</script>
+<style>
+  :root { --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --text:#e6e8ee; --muted:#9aa3b2; --green:#2ecc71; --red:#e74c3c; --accent:#4f8cff; --border:#2a2f3a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: clamp(26px, 4vw, 36px); line-height:1.15; margin: 8px 0 12px; }
+  h2 { margin-top: 34px; font-size: 21px; }
+  .lead { color: var(--muted); font-size: 17px; }
+  .calc { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin: 24px 0; }
+  .calc label { display:block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; text-transform: uppercase; letter-spacing: .05em; }
+  .calc input, .calc select { width:100%; background: var(--panel2); border:1px solid var(--border); color:var(--text); border-radius: 10px; padding: 10px 12px; font-size: 16px; }
+  .row { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+  .result { display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 18px; }
+  .res { background: var(--panel2); border:1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+  .res .k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .res .v { font-size: 22px; font-weight: 800; margin-top: 4px; }
+  .res .v.green { color: var(--green); }
+  .res .v.accent { color: var(--accent); }
+  .bar-bg { height: 10px; background: var(--panel2); border-radius: 999px; overflow: hidden; margin-top: 14px; border:1px solid var(--border); }
+  .bar-fill { height: 100%; background: var(--green); border-radius: 999px; width: 0; transition: width .25s; }
+  table { width:100%; border-collapse: collapse; font-size: 14px; margin-top: 16px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-size: 12px; text-transform: uppercase; font-weight: 500; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  .cta-card { background: linear-gradient(135deg, rgba(79,140,255,.12), rgba(46,204,113,.08)); border:1px solid var(--border); border-radius: 16px; padding: 20px; margin: 34px 0 10px; }
+  .btn { display:inline-block; background: var(--accent); color:#fff; text-decoration:none; padding: 12px 22px; border-radius: 10px; font-weight: 700; margin-top: 8px; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .note { background: var(--panel); border-left: 3px solid var(--accent); border-radius: 8px; padding: 12px 14px; margin: 18px 0; color: var(--muted); font-size: 14px; }
+  .faq details { background: var(--panel); border:1px solid var(--border); border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; }
+  .faq summary { cursor: pointer; font-weight: 600; }
+  .faq p { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+  footer { border-top: 1px solid var(--border); margin-top: 40px; padding-top: 20px; color: var(--muted); font-size: 13px; text-align:center; }
+  small a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<p><small><a href="../index.html">Início</a> › Ferramentas grátis</small></p>
+<h1>Calculadora da regra 50/30/20</h1>
+<p class="lead">Um jeito simples de dividir o salário: 50% necessidades, 30% desejos e 20% poupança (ou quitar dívidas). Veja os seus números.</p>
+
+<div class="calc">
+
+<label for="renda">Renda líquida mensal (R$)</label>
+<input id="renda" type="number" min="0" step="100" value="4000">
+<div class="result">
+  <div class="res"><div class="k">50% - necessidades</div><div class="v" id="r50">-</div></div>
+  <div class="res"><div class="k">30% - desejos</div><div class="v accent" id="r30">-</div></div>
+  <div class="res"><div class="k">20% - poupar/quitar</div><div class="v green" id="r20">-</div></div>
+</div>
+
+</div>
+
+
+<h2>O que entra em cada balde</h2>
+<ul>
+  <li><strong>Necessidades (50%)</strong>: moradia, contas, mercado, transporte, saúde, educação, seguro. O que você paga para viver e trabalhar.</li>
+  <li><strong>Desejos (30%)</strong>: restaurante, streaming, delivery, roupas, viagem, hobbies. O que melhora a vida mas não é essencial.</li>
+  <li><strong>Poupar (20%)</strong>: reserva de emergência, investimentos e pagamento de dívidas (exceto financiamento da casa).</li>
+</ul>
+<h2>Quando a regra não serve</h2>
+<p>A regra foi pensada para renda média em cidade cara. Se metade da sua renda vai em aluguel, ela não encaixa - trabalhe com proporções reais (por exemplo 70/20/10) até a renda crescer ou os custos fixos caírem. O importante é <em>ter</em> uma proporção consciente, não a proporção perfeita.</p>
+<h2>Como usar de verdade</h2>
+<ol>
+  <li>Some quanto você ganhou líquido no mês.</li>
+  <li>Classifique os gastos do mês passado nos três baldes (olhe o extrato - a maioria erra os desejos para cima).</li>
+  <li>Compare com os valores calculados e ajuste um número por mês.</li>
+</ol>
+<div class="note">Se as "necessidades" passam de 50%, corte fixos antes de cortar lazer: assinaturas esquecidas, planos duplicados e tarifas bancárias somam mais do que parece.</div>
+<div class="faq">
+<details><summary>Dívida de cartão entra em qual balde?</summary><p>Nos 20% de poupar - quitar dívida de juro alto é o melhor investimento que existe. Se a parcela estoura os 20%, ela vira prioridade e os desejos caem.</p></details>
+<details><summary>E se eu não consigo poupar nada?</summary><p>Comece com 1% - faça o hábito existir antes do valor. Depois suba um ponto por mês. O painel ajuda a ver para onde o dinheiro está indo e onde dá para cortar.</p></details>
+</div>
+
+
+<div class="cta-card">
+  <p><strong>Quer controlar gastos, orçamentos e metas num painel único?</strong> O Painel Financeiro Pessoal roda no navegador, funciona offline e não pede cadastro.</p>
+  <a class="btn" href="https://pay.hotmart.com/V108981642F?src=ferramenta-regra-50-30-20">Quero o painel - R$ 27,90</a>
+  <p class="muted" style="margin-bottom:0">Prefere ver antes? <a href="../demo.html">Teste a demo grátis</a>.</p>
+</div>
+
+<footer>Ferramenta gratuita do <a href="../index.html">Painel Financeiro Pessoal</a> · cálculos feitos no seu navegador, nada é enviado para servidores</footer>
+</div>
+<script>
+function brl(v) { return 'R$ ' + v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+var $ = function (id) { return document.getElementById(id); };
+function calc() {
+  var renda = parseFloat($('renda').value) || 0;
+  $('r50').textContent = brl(renda * 0.5);
+  $('r30').textContent = brl(renda * 0.3);
+  $('r20').textContent = brl(renda * 0.2);
+}
+['renda'].forEach(function (id) { $(id).addEventListener('input', calc); });
+calc();
+
+</script>
+</body>
+</html>

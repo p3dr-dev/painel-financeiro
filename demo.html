@@ -3,7 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Painel Financeiro Pessoal</title>
+<title>Demo grátis - Painel Financeiro Pessoal</title>
+<meta name="description" content="Teste o Painel Financeiro Pessoal antes de comprar: lançamentos, resumo do mês, gastos por categoria e backup CSV, direto no navegador.">
+<link rel="canonical" href="https://p3dr-dev.github.io/painel-financeiro/demo.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Demo grátis - Painel Financeiro Pessoal">
+<meta property="og:description" content="Teste o painel antes de comprar: lançamentos, resumo do mês, gráfico por categoria e CSV. Offline, sem cadastro.">
+<meta property="og:url" content="https://p3dr-dev.github.io/painel-financeiro/demo.html">
+<meta property="og:image" content="https://p3dr-dev.github.io/painel-financeiro/assets/cover.png">
 <style>
   :root {
     --bg: #0f1115; --panel: #171a21; --panel2: #1e222b; --text: #e6e8ee;
@@ -50,11 +57,17 @@
   .tools { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
   .tools button { background: var(--panel2); border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 13px; }
   .empty { color: var(--muted); font-size: 14px; padding: 12px 0; }
+  .demo-banner { display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap; background: linear-gradient(135deg, rgba(79,140,255,.15), rgba(46,204,113,.1)); border:1px solid var(--border); border-radius: 12px; padding: 12px 16px; margin-bottom: 18px; font-size: 14px; }
+  .demo-banner .buy { background: var(--accent); color:#fff; text-decoration:none; padding: 8px 16px; border-radius: 8px; font-weight: 700; white-space: nowrap; }
   footer { margin-top: 28px; color: var(--muted); font-size: 12px; text-align: center; }
 </style>
 </head>
 <body>
 <div class="wrap">
+  <div class="demo-banner">
+    <span><strong>Demo grátis</strong> - metas e orçamento por categoria ficam na versão completa.</span>
+    <a class="buy" href="https://pay.hotmart.com/V108981642F?src=demo">Quero a versão completa - R$ 27,90</a>
+  </div>
   <header>
     <h1>Painel Financeiro Pessoal</h1>
     <div class="month-nav">

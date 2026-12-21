@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador de Juros Compostos - quanto rende por mês</title>
+<meta name="description" content="Simule quanto seu dinheiro rende com juros compostos: valor inicial, aporte mensal, taxa e prazo. Veja o total investido, os juros ganhos e o montante final.">
+<link rel="canonical" href="https://p3dr-dev.github.io/painel-financeiro/ferramentas/juros-compostos.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Simulador de Juros Compostos - quanto rende por mês">
+<meta property="og:description" content="Simule quanto seu dinheiro rende com juros compostos: valor inicial, aporte mensal, taxa e prazo. Veja o total investido, os juros ganhos e o montante final.">
+<meta property="og:url" content="https://p3dr-dev.github.io/painel-financeiro/ferramentas/juros-compostos.html">
+<meta property="og:image" content="https://p3dr-dev.github.io/painel-financeiro/assets/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Simulador de juros compostos",
+  "url": "https://p3dr-dev.github.io/painel-financeiro/ferramentas/juros-compostos.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "description": "Simule quanto seu dinheiro rende com juros compostos: valor inicial, aporte mensal, taxa e prazo. Veja o total investido, os juros ganhos e o montante final.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "BRL"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Painel Financeiro"
+  }
+}
+</script>
+<style>
+  :root { --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --text:#e6e8ee; --muted:#9aa3b2; --green:#2ecc71; --red:#e74c3c; --accent:#4f8cff; --border:#2a2f3a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: clamp(26px, 4vw, 36px); line-height:1.15; margin: 8px 0 12px; }
+  h2 { margin-top: 34px; font-size: 21px; }
+  .lead { color: var(--muted); font-size: 17px; }
+  .calc { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin: 24px 0; }
+  .calc label { display:block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; text-transform: uppercase; letter-spacing: .05em; }
+  .calc input, .calc select { width:100%; background: var(--panel2); border:1px solid var(--border); color:var(--text); border-radius: 10px; padding: 10px 12px; font-size: 16px; }
+  .row { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+  .result { display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 18px; }
+  .res { background: var(--panel2); border:1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+  .res .k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .res .v { font-size: 22px; font-weight: 800; margin-top: 4px; }
+  .res .v.green { color: var(--green); }
+  .res .v.accent { color: var(--accent); }
+  .bar-bg { height: 10px; background: var(--panel2); border-radius: 999px; overflow: hidden; margin-top: 14px; border:1px solid var(--border); }
+  .bar-fill { height: 100%; background: var(--green); border-radius: 999px; width: 0; transition: width .25s; }
+  table { width:100%; border-collapse: collapse; font-size: 14px; margin-top: 16px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-size: 12px; text-transform: uppercase; font-weight: 500; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  .cta-card { background: linear-gradient(135deg, rgba(79,140,255,.12), rgba(46,204,113,.08)); border:1px solid var(--border); border-radius: 16px; padding: 20px; margin: 34px 0 10px; }
+  .btn { display:inline-block; background: var(--accent); color:#fff; text-decoration:none; padding: 12px 22px; border-radius: 10px; font-weight: 700; margin-top: 8px; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .note { background: var(--panel); border-left: 3px solid var(--accent); border-radius: 8px; padding: 12px 14px; margin: 18px 0; color: var(--muted); font-size: 14px; }
+  .faq details { background: var(--panel); border:1px solid var(--border); border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; }
+  .faq summary { cursor: pointer; font-weight: 600; }
+  .faq p { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+  footer { border-top: 1px solid var(--border); margin-top: 40px; padding-top: 20px; color: var(--muted); font-size: 13px; text-align:center; }
+  small a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<p><small><a href="../index.html">Início</a> › Ferramentas grátis</small></p>
+<h1>Simulador de juros compostos</h1>
+<p class="lead">Juros compostos são juros sobre juros. Simule abaixo quanto um aporte mensal vira com o tempo - e veja a diferença que o prazo faz.</p>
+
+<div class="calc">
+
+<div class="row">
+  <div>
+    <label for="inicial">Valor inicial (R$)</label>
+    <input id="inicial" type="number" min="0" step="100" value="1000">
+  </div>
+  <div>
+    <label for="aporte">Aporte por mês (R$)</label>
+    <input id="aporte" type="number" min="0" step="50" value="300">
+  </div>
+</div>
+<div class="row">
+  <div>
+    <label for="taxa">Taxa (% ao mês)</label>
+    <input id="taxa" type="number" min="0" step="0.05" value="0.8">
+  </div>
+  <div>
+    <label for="anos">Prazo (anos)</label>
+    <input id="anos" type="number" min="1" max="40" step="1" value="10">
+  </div>
+</div>
+<div class="result">
+  <div class="res"><div class="k">Total investido</div><div class="v" id="investido">-</div></div>
+  <div class="res"><div class="k">Juros ganhos</div><div class="v accent" id="juros">-</div></div>
+  <div class="res"><div class="k">Montante final</div><div class="v green" id="final">-</div></div>
+</div>
+<table>
+  <thead><tr><th>Ano</th><th class="num">Investido</th><th class="num">Juros</th><th class="num">Total</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+
+</div>
+
+
+<h2>Como funciona</h2>
+<p>A cada mês, os juros incidem sobre o total acumulado - não só sobre o que você depositou. Por isso o crescimento parece lento no início e acelera no fim: é uma curva exponencial, não uma reta.</p>
+<p>Exemplo: R$ 300 por mês a 0,8% ao mês por 10 anos viram mais de R$ 55 mil - sendo R$ 36 mil de aporte e o resto de juros. Nos últimos 5 anos, os juros rendem mais que os próprios depósitos.</p>
+<h2>O que move o resultado</h2>
+<ul>
+  <li><strong>Taxa</strong>: cada 0,1% ao mês muda bastante no longo prazo - mas taxa alta com risco alto pode virar prejuízo.</li>
+  <li><strong>Tempo</strong>: é o ingrediente mais forte. Dobrar o prazo não dobra o resultado - multiplica.</li>
+  <li><strong>Aporte</strong>: o que está sob seu controle total. Aumentar R$ 50 por mês costuma valer mais que caçar a taxa perfeita.</li>
+</ul>
+<div class="note">Atenção: a taxa digitada é uma hipótese de simulação. Rendimentos passados não garantem resultados futuros, e a inflação corrói parte do montante - o número final não é o poder de compra final.</div>
+<div class="faq">
+<details><summary>Qual taxa usar?</summary><p>Para renda fixa conservadora, use a Selic atual ou um pouco menos (0,5% a 0,9% ao mês é um intervalo comum quando a Selic está alta). Para simular renda variável, teste vários cenários - inclusive um negativo.</p></details>
+<details><summary>Aporte mensal ou um valor único?</summary><p>Você pode preencher só um dos dois campos: coloque 0 no que não usa.</p></details>
+</div>
+
+
+<div class="cta-card">
+  <p><strong>Quer controlar gastos, orçamentos e metas num painel único?</strong> O Painel Financeiro Pessoal roda no navegador, funciona offline e não pede cadastro.</p>
+  <a class="btn" href="https://pay.hotmart.com/V108981642F?src=ferramenta-juros-compostos">Quero o painel - R$ 27,90</a>
+  <p class="muted" style="margin-bottom:0">Prefere ver antes? <a href="../demo.html">Teste a demo grátis</a>.</p>
+</div>
+
+<footer>Ferramenta gratuita do <a href="../index.html">Painel Financeiro Pessoal</a> · cálculos feitos no seu navegador, nada é enviado para servidores</footer>
+</div>
+<script>
+function brl(v) { return 'R$ ' + v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+var $ = function (id) { return document.getElementById(id); };
+function calc() {
+  var inicial = parseFloat($('inicial').value) || 0;
+  var aporte = parseFloat($('aporte').value) || 0;
+  var taxaM = (parseFloat($('taxa').value) || 0) / 100;
+  var anos = Math.min(40, Math.max(1, parseInt($('anos').value, 10) || 1));
+  var saldo = inicial, investido = inicial;
+  var rows = [];
+  for (var m = 1; m <= anos * 12; m++) {
+    saldo = saldo * (1 + taxaM) + aporte;
+    investido += aporte;
+    if (m % 12 === 0) rows.push({ ano: m / 12, investido: investido, juros: saldo - investido, total: saldo });
+  }
+  $('investido').textContent = brl(investido);
+  $('juros').textContent = brl(saldo - investido);
+  $('final').textContent = brl(saldo);
+  $('rows').innerHTML = rows.map(function (r) {
+    return '<tr><td>' + r.ano + '</td><td class="num">' + brl(r.investido) + '</td><td class="num">' + brl(r.juros) + '</td><td class="num">' + brl(r.total) + '</td></tr>';
+  }).join('');
+}
+['inicial', 'aporte', 'taxa', 'anos'].forEach(function (id) {
+  $(id).addEventListener('input', calc);
+  $(id).addEventListener('change', calc);
+});
+calc();
+
+</script>
+</body>
+</html>
