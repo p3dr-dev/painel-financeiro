@@ -1,0 +1,4 @@
+﻿credor,saldo,juros_mes_pct,pagamento_mes
+Cartão,2000.00,12.5,300.00
+Empréstimo,5000.00,3.0,400.00
+Parcelado,1200.00,2.0,150.00
