@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calculadora: quanto custa em horas de trabalho</title>
-<meta name="description" content="Converta um gasto em horas de trabalho: informe o valor, seu salário líquido e a jornada semanal para ver quanto tempo você precisa trabalhar para pagar.">
+<title>Calculadora de horas de trabalho - quanto custa aquela compra</title>
+<meta name="description" content="Descubra quantas horas, dias e semanas de trabalho custa aquela compra: informe o salário líquido, a jornada e o preço - e veja o preço em tempo de vida.">
 <link rel="canonical" href="https://p3dr-dev.github.io/painel-financeiro/ferramentas/horas-de-trabalho.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Calculadora: quanto custa em horas de trabalho">
-<meta property="og:description" content="Converta um gasto em horas de trabalho: informe o valor, seu salário líquido e a jornada semanal para ver quanto tempo você precisa trabalhar para pagar.">
+<meta property="og:title" content="Calculadora de horas de trabalho - quanto custa aquela compra">
+<meta property="og:description" content="Descubra quantas horas, dias e semanas de trabalho custa aquela compra: informe o salário líquido, a jornada e o preço - e veja o preço em tempo de vida.">
 <meta property="og:url" content="https://p3dr-dev.github.io/painel-financeiro/ferramentas/horas-de-trabalho.html">
 <meta property="og:image" content="https://p3dr-dev.github.io/painel-financeiro/assets/cover.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -16,11 +16,11 @@
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "Calculadora: quanto custa em horas de trabalho",
+  "name": "Quanto custa aquela compra em horas de trabalho?",
   "url": "https://p3dr-dev.github.io/painel-financeiro/ferramentas/horas-de-trabalho.html",
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "Web",
-  "description": "Converta um gasto em horas de trabalho: informe o valor, seu salário líquido e a jornada semanal para ver quanto tempo você precisa trabalhar para pagar.",
+  "description": "Descubra quantas horas, dias e semanas de trabalho custa aquela compra: informe o salário líquido, a jornada e o preço - e veja o preço em tempo de vida.",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -43,7 +43,7 @@
   .lead { color: var(--muted); font-size: 17px; }
   .calc { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin: 24px 0; }
   .calc label { display:block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; text-transform: uppercase; letter-spacing: .05em; }
-  .calc input { width:100%; background: var(--panel2); border:1px solid var(--border); color:var(--text); border-radius: 10px; padding: 10px 12px; font-size: 16px; }
+  .calc input, .calc select { width:100%; background: var(--panel2); border:1px solid var(--border); color:var(--text); border-radius: 10px; padding: 10px 12px; font-size: 16px; }
   .row { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
   .result { display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 18px; }
@@ -52,10 +52,19 @@
   .res .v { font-size: 22px; font-weight: 800; margin-top: 4px; }
   .res .v.green { color: var(--green); }
   .res .v.accent { color: var(--accent); }
-  .muted { color: var(--muted); font-size: 14px; }
-  .note { background: var(--panel); border-left: 3px solid var(--accent); border-radius: 8px; padding: 12px 14px; margin: 18px 0; color: var(--muted); font-size: 14px; }
+  .bar-bg { height: 10px; background: var(--panel2); border-radius: 999px; overflow: hidden; margin-top: 14px; border:1px solid var(--border); }
+  .bar-fill { height: 100%; background: var(--green); border-radius: 999px; width: 0; transition: width .25s; }
+  table { width:100%; border-collapse: collapse; font-size: 14px; margin-top: 16px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-size: 12px; text-transform: uppercase; font-weight: 500; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
   .cta-card { background: linear-gradient(135deg, rgba(79,140,255,.12), rgba(46,204,113,.08)); border:1px solid var(--border); border-radius: 16px; padding: 20px; margin: 34px 0 10px; }
   .btn { display:inline-block; background:#3670d8; color:#fff; text-decoration:none; padding: 12px 22px; border-radius: 10px; font-weight: 700; margin-top: 8px; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .note { background: var(--panel); border-left: 3px solid var(--accent); border-radius: 8px; padding: 12px 14px; margin: 18px 0; color: var(--muted); font-size: 14px; }
+  .faq details { background: var(--panel); border:1px solid var(--border); border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; }
+  .faq summary { cursor: pointer; font-weight: 600; }
+  .faq p { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
   footer { border-top: 1px solid var(--border); margin-top: 40px; padding-top: 20px; color: var(--muted); font-size: 13px; text-align:center; }
   small a { color: var(--muted); }
 </style>
@@ -63,54 +72,58 @@
 <body>
 <div class="wrap">
 <p><small><a href="../index.html">Início</a> › Ferramentas grátis</small></p>
-<h1>Quanto custa em horas de trabalho?</h1>
-<p class="lead">Antes de comprar, veja quantas horas você precisa trabalhar para pagar - o preço em reais às vezes engana menos que o preço em tempo.</p>
+<h1>Quanto custa aquela compra em horas de trabalho?</h1>
+<p class="lead">O preço em reais esconde o preço real: o tempo que você trocou por ele. Digite seu salário e o valor - veja em horas, dias e semanas de trabalho.</p>
 
 <div class="calc">
+
 <div class="row">
   <div>
-    <label for="valor">Valor do gasto (R$)</label>
-    <input id="valor" type="number" step="0.01" min="0" value="200">
+    <label for="salario">Salário líquido mensal (R$)</label>
+    <input id="salario" type="number" min="0" step="100" value="3000">
   </div>
   <div>
-    <label for="salario">Salário líquido mensal (R$)</label>
-    <input id="salario" type="number" step="0.01" min="0" value="2500">
+    <label for="horasSemana">Horas de trabalho por semana</label>
+    <input id="horasSemana" type="number" min="1" max="100" step="1" value="44">
   </div>
 </div>
 <div class="row">
   <div>
-    <label for="horasSemana">Jornada por semana (horas)</label>
-    <input id="horasSemana" type="number" step="0.5" min="1" max="168" value="44">
+    <label for="preco">Preço da compra (R$)</label>
+    <input id="preco" type="number" min="0" step="50" value="1500">
   </div>
   <div>
-    <label for="diasSemana">Dias trabalhados por semana</label>
-    <input id="diasSemana" type="number" step="1" min="1" max="7" value="5">
+    <label for="parcelas">Parcelas (se parcelado)</label>
+    <input id="parcelas" type="number" min="1" max="48" step="1" value="10">
   </div>
 </div>
 <div class="result">
-  <div class="res"><div class="k">Valor da sua hora</div><div class="v accent" id="outHora">-</div></div>
-  <div class="res"><div class="k">Horas para pagar</div><div class="v green" id="outHoras">-</div></div>
-  <div class="res"><div class="k">Equivale a</div><div class="v" id="outDias">-</div></div>
+  <div class="res"><div class="k">Seu valor por hora</div><div class="v" id="valorHora">-</div></div>
+  <div class="res"><div class="k">Custo em horas</div><div class="v accent" id="horas">-</div></div>
+  <div class="res"><div class="k">Em dias de trabalho</div><div class="v" id="dias">-</div></div>
 </div>
+<div class="bar-bg"><div class="bar-fill" id="bar"></div></div>
+<p class="muted" id="extra" style="margin:8px 0 0"></p>
+
 </div>
 
-<h2>A conta, para conferir</h2>
-<ul>
-  <li><strong>Horas por mês</strong>: jornada semanal × 52 ÷ 12 (a média de semanas por mês é 52 ÷ 12 ≈ 4,33).</li>
-  <li><strong>Valor da hora</strong>: salário líquido ÷ horas por mês.</li>
-  <li><strong>Horas para pagar</strong>: valor do gasto ÷ valor da hora.</li>
-  <li><strong>Dias equivalentes</strong>: horas ÷ (jornada semanal ÷ dias por semana).</li>
-</ul>
-<p class="muted">Exemplo: R$ 2.500 líquidos, 44 h por semana → 190,67 h por mês → R$ 13,11 a hora. Um gasto de R$ 200 custa cerca de 15,3 h - quase dois dias de trabalho.</p>
 
-<h2>Use com honestidade</h2>
+<h2>Por que pensar em horas</h2>
+<p>R$ 1.500 parece só um número - até virar 150 horas do seu tempo (quase 4 semanas de trabalho). Trocar o preço em reais pelo preço em tempo deixa a decisão mais honesta: vale a pena trocar essas horas por isso?</p>
+<h2>Como uso sem culpa</h2>
 <ul>
-  <li>Use o líquido (o que cai na conta), não o bruto - é o que você realmente troca por horas.</li>
-  <li>Inclua comissões e extras: some uma média dos últimos meses no salário.</li>
-  <li>Compare antes e depois: “R$ 200” parece pouco; “dois dias de trabalho” muda a decisão.</li>
-  <li>Para metas, inverta a conta: quantas horas de trabalho precisa para juntar X.</li>
+  <li>Não é para cortar todo prazer - é para <strong>comparar escolhas</strong>: 2 semanas de trabalho em um celular ou em 6 meses de viagem?</li>
+  <li>Use para compras grandes (celular, TV, carro, viagem), não para o almoço.</li>
+  <li>Salário <strong>líquido</strong> é o que você recebe - use esse, não o bruto.</li>
 </ul>
-<div class="note">Cálculos feitos no seu navegador - nada é enviado para servidores.</div>
+<h2>Junte com as outras contas</h2>
+<ul>
+  <li>Veja se a compra cabe no mês na <a href="orcamento-por-categoria.html">calculadora de orçamento</a>.</li>
+  <li>Se for parcelar, compare com à vista em <a href="a-vista-ou-parcelado.html">à vista ou parcelado</a>.</li>
+  <li>Antes de comprar por impulso, leia a <a href="../artigos/compras-por-impulso.html">regra das 24 horas</a>.</li>
+</ul>
+<div class="note">Estimativa: usa jornada média (52 semanas ÷ 12 meses) e salário líquido. Não considera benefícios nem horas extras.</div>
+
 
 <div class="cta-card">
   <p><strong>Quer controlar gastos, orçamentos e metas num painel único?</strong> O Painel Financeiro Pessoal roda no navegador, funciona offline e não pede cadastro.</p>
@@ -121,31 +134,32 @@
 <footer>Ferramenta gratuita do <a href="../index.html">Painel Financeiro Pessoal</a> · cálculos feitos no seu navegador, nada é enviado para servidores</footer>
 </div>
 <script>
+function brl(v) { return 'R$ ' + v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
 var $ = function (id) { return document.getElementById(id); };
-function num(id) { return parseFloat($(id).value) || 0; }
-function fmt(v) { return v.toLocaleString('pt-BR', { maximumFractionDigits: 2 }); }
-function fmtHoras(h) {
-  var inteiras = Math.floor(h);
-  var minutos = Math.round((h - inteiras) * 60);
-  if (minutos === 60) { inteiras += 1; minutos = 0; }
-  return inteiras + ' h' + (minutos ? ' ' + minutos + ' min' : '');
-}
 function calc() {
-  var semana = num('horasSemana');
-  var salario = num('salario');
-  var horasMes = semana * 52 / 12;
+  var salario = parseFloat($('salario').value) || 0;
+  var horasSemana = parseFloat($('horasSemana').value) || 0;
+  var preco = parseFloat($('preco').value) || 0;
+  var parcelas = Math.max(1, parseInt($('parcelas').value, 10) || 1);
+  var horasMes = horasSemana * 52 / 12;
   var valorHora = horasMes > 0 ? salario / horasMes : 0;
-  var horas = valorHora > 0 ? num('valor') / valorHora : 0;
-  var dias = num('diasSemana');
-  var horasDia = dias > 0 ? semana / dias : 0;
-  $('outHora').textContent = 'R$ ' + fmt(valorHora);
-  $('outHoras').textContent = valorHora > 0 ? fmtHoras(horas) : '-';
-  $('outDias').textContent = horasDia > 0 && valorHora > 0 ? fmt(horas / horasDia) + ' dia(s)' : '-';
+  $('valorHora').textContent = brl(valorHora);
+  if (valorHora <= 0) { $('horas').textContent = '-'; $('dias').textContent = '-'; return; }
+  var horas = preco / valorHora;
+  var dias = horas / (horasSemana / 5);
+  var semanas = horasSemana > 0 ? horas / horasSemana : 0;
+  $('horas').textContent = horas.toFixed(1).replace('.', ',') + ' h';
+  $('dias').textContent = dias.toFixed(1).replace('.', ',') + ' dias';
+  $('bar').style.width = Math.min(100, (semanas / 4) * 100) + '%';
+  var horasParcela = (preco / parcelas) / valorHora;
+  $('extra').textContent = 'Em ' + parcelas + 'x: cada parcela custa ' + horasParcela.toFixed(1).replace('.', ',') + ' h de trabalho por mês (' + semanas.toFixed(1).replace('.', ',') + ' semanas no total).';
 }
-document.querySelectorAll('input').forEach(function (el) {
-  el.addEventListener('input', calc);
+['salario', 'horasSemana', 'preco', 'parcelas'].forEach(function (id) {
+  $(id).addEventListener('input', calc);
+  $(id).addEventListener('change', calc);
 });
 calc();
+
 </script>
 </body>
 </html>
