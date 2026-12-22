@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alugar ou financiar? Simulador que compara de verdade</title>
+<meta name="description" content="Compare alugar x financiar com números: valorização do imóvel, rendimento do dinheiro investido, reajuste do aluguel e custos do imóvel. Veja qual vence no seu caso.">
+<link rel="canonical" href="https://p3dr-dev.github.io/painel-financeiro/ferramentas/alugar-ou-financiar.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Alugar ou financiar? Simulador que compara de verdade">
+<meta property="og:description" content="Compare alugar x financiar com números: valorização do imóvel, rendimento do dinheiro investido, reajuste do aluguel e custos do imóvel. Veja qual vence no seu caso.">
+<meta property="og:url" content="https://p3dr-dev.github.io/painel-financeiro/ferramentas/alugar-ou-financiar.html">
+<meta property="og:image" content="https://p3dr-dev.github.io/painel-financeiro/assets/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Alugar ou financiar imóvel? O simulador",
+  "url": "https://p3dr-dev.github.io/painel-financeiro/ferramentas/alugar-ou-financiar.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "description": "Compare alugar x financiar com números: valorização do imóvel, rendimento do dinheiro investido, reajuste do aluguel e custos do imóvel. Veja qual vence no seu caso.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "BRL"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Painel Financeiro"
+  }
+}
+</script>
+<style>
+  :root { --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --text:#e6e8ee; --muted:#9aa3b2; --green:#2ecc71; --red:#e74c3c; --accent:#4f8cff; --border:#2a2f3a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: clamp(26px, 4vw, 36px); line-height:1.15; margin: 8px 0 12px; }
+  h2 { margin-top: 34px; font-size: 21px; }
+  .lead { color: var(--muted); font-size: 17px; }
+  .calc { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin: 24px 0; }
+  .calc label { display:block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; text-transform: uppercase; letter-spacing: .05em; }
+  .calc input, .calc select { width:100%; background: var(--panel2); border:1px solid var(--border); color:var(--text); border-radius: 10px; padding: 10px 12px; font-size: 16px; }
+  .row { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+  .result { display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 18px; }
+  .res { background: var(--panel2); border:1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+  .res .k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .res .v { font-size: 22px; font-weight: 800; margin-top: 4px; }
+  .res .v.green { color: var(--green); }
+  .res .v.accent { color: var(--accent); }
+  .bar-bg { height: 10px; background: var(--panel2); border-radius: 999px; overflow: hidden; margin-top: 14px; border:1px solid var(--border); }
+  .bar-fill { height: 100%; background: var(--green); border-radius: 999px; width: 0; transition: width .25s; }
+  table { width:100%; border-collapse: collapse; font-size: 14px; margin-top: 16px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-size: 12px; text-transform: uppercase; font-weight: 500; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  .cta-card { background: linear-gradient(135deg, rgba(79,140,255,.12), rgba(46,204,113,.08)); border:1px solid var(--border); border-radius: 16px; padding: 20px; margin: 34px 0 10px; }
+  .btn { display:inline-block; background:#3670d8; color:#fff; text-decoration:none; padding: 12px 22px; border-radius: 10px; font-weight: 700; margin-top: 8px; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .note { background: var(--panel); border-left: 3px solid var(--accent); border-radius: 8px; padding: 12px 14px; margin: 18px 0; color: var(--muted); font-size: 14px; }
+  .faq details { background: var(--panel); border:1px solid var(--border); border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; }
+  .faq summary { cursor: pointer; font-weight: 600; }
+  .faq p { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+  footer { border-top: 1px solid var(--border); margin-top: 40px; padding-top: 20px; color: var(--muted); font-size: 13px; text-align:center; }
+  small a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<p><small><a href="../index.html">Início</a> › Ferramentas grátis</small></p>
+<h1>Alugar ou financiar imóvel? O simulador</h1>
+<p class="lead">A resposta depende de 4 números. Coloque os seus e veja qual cenário termina com mais patrimônio - com as premissas à vista.</p>
+
+<div class="calc">
+
+<div class="row">
+  <div>
+    <label for="aluguel">Aluguel mensal (R$)</label>
+    <input id="aluguel" type="number" min="0" step="100" value="2500">
+  </div>
+  <div>
+    <label for="valorImovel">Valor do imóvel (R$)</label>
+    <input id="valorImovel" type="number" min="0" step="10000" value="400000">
+  </div>
+</div>
+<div class="row">
+  <div>
+    <label for="entrada">Entrada disponível (R$)</label>
+    <input id="entrada" type="number" min="0" step="5000" value="80000">
+  </div>
+  <div>
+    <label for="custosMes">Condomínio/IPTU/manutenção (R$)</label>
+    <input id="custosMes" type="number" min="0" step="50" value="400">
+  </div>
+</div>
+<div class="row">
+  <div>
+    <label for="taxaAno">Juros do financiamento (% ao ano)</label>
+    <input id="taxaAno" type="number" min="0" step="0.1" value="10">
+  </div>
+  <div>
+    <label for="prazoAnos">Prazo do financiamento (anos)</label>
+    <input id="prazoAnos" type="number" min="1" max="35" step="1" value="30">
+  </div>
+</div>
+<div class="row">
+  <div>
+    <label for="valorizacaoAno">Valorização do imóvel (% ao ano)</label>
+    <input id="valorizacaoAno" type="number" min="0" step="0.5" value="4">
+  </div>
+  <div>
+    <label for="rendimentoAno">Rendimento do investimento (% ao ano)</label>
+    <input id="rendimentoAno" type="number" min="0" step="0.5" value="8">
+  </div>
+</div>
+<div class="row">
+  <div>
+    <label for="reajusteAno">Reajuste do aluguel (% ao ano)</label>
+    <input id="reajusteAno" type="number" min="0" step="0.5" value="4">
+  </div>
+  <div>
+    <label for="horizonte">Comparar em quantos anos?</label>
+    <input id="horizonte" type="number" min="1" max="35" step="1" value="10">
+  </div>
+</div>
+<div class="result">
+  <div class="res"><div class="k">Parcela do financiamento</div><div class="v" id="parcela">-</div></div>
+  <div class="res"><div class="k">Patrimônio comprando</div><div class="v green" id="patComprar">-</div></div>
+  <div class="res"><div class="k">Patrimônio alugando</div><div class="v accent" id="patAlugar">-</div></div>
+</div>
+<p class="muted" id="veredito" style="margin:10px 0 0;font-size:16px"></p>
+
+</div>
+
+
+<h2>As 4 variáveis que decidem</h2>
+<ol>
+  <li><strong>Juros do financiamento x rendimento do investimento</strong>: se o financiamento custa mais que o investimento rende, comprar perde.</li>
+  <li><strong>Valorização do imóvel</strong>: é a maior incerteza - 4% ao ano é um cenário, não garantia.</li>
+  <li><strong>Aluguel x parcela</strong>: quanto você paga a mais (ou a menos) por mês.</li>
+  <li><strong>Horizonte</strong>: em prazos longos, o imóvel pago tende a vencer; em prazos curtos, a entrada investida competindo com juros altos pode ganhar.</li>
+</ol>
+<h2>Premissas deste simulador</h2>
+<ul>
+  <li>Financiamento em parcelas fixas (Price) com a taxa informada.</li>
+  <li>Alugando: a entrada fica investida e a diferença mensal (parcela + custos do imóvel - aluguel) é investida ou sacada.</li>
+  <li>Não estão incluídos: corretagem, ITBI/registro na compra, seguro, custo de venda, e o condomínio do inquilino - é uma comparação simplificada.</li>
+  <li>Valores são nominais (sem desconto de inflação).</li>
+</ul>
+<h2>O que a maioria conclui</h2>
+<p>Não existe resposta universal: com juros altos e valorização fraca, alugar e investir ganha; com aluguel caro e juros baixos, comprar ganha. O que existe é a sua conta - mude UM número (juros) e veja como o vencedor muda: essa é a lição.</p>
+<div class="note">Simulação educativa, não é recomendação de investimento. Compare o financiamento em detalhe no <a href="financiamento.html">simulador Price x SAC</a> e leia <a href="../artigos/comprar-ou-alugar-imovel.html">comprar ou alugar</a>.</div>
+
+
+<div class="cta-card">
+  <p><strong>Quer controlar gastos, orçamentos e metas num painel único?</strong> O Painel Financeiro Pessoal roda no navegador, funciona offline e não pede cadastro.</p>
+  <a class="btn" href="https://pay.hotmart.com/V108981642F?src=ferramenta-alugar-ou-financiar">Quero o painel - R$ 27,90</a>
+  <p class="muted" style="margin-bottom:0">Prefere ver antes? <a href="../demo.html">Teste a demo grátis</a>.</p>
+</div>
+
+<footer>Ferramenta gratuita do <a href="../index.html">Painel Financeiro Pessoal</a> · cálculos feitos no seu navegador, nada é enviado para servidores</footer>
+</div>
+<script>
+
+var $ = function (id) { return document.getElementById(id); };
+function brl(v) { return (v < 0 ? '-R$ ' : 'R$ ') + Math.abs(v).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+function calc() {
+  var aluguel = parseFloat($('aluguel').value) || 0;
+  var valorImovel = parseFloat($('valorImovel').value) || 0;
+  var entrada = Math.min(parseFloat($('entrada').value) || 0, valorImovel);
+  var custosMes = parseFloat($('custosMes').value) || 0;
+  var taxaAno = parseFloat($('taxaAno').value) || 0;
+  var prazoAnos = Math.max(1, parseInt($('prazoAnos').value, 10) || 30);
+  var valorizacaoAno = parseFloat($('valorizacaoAno').value) || 0;
+  var rendimentoAno = parseFloat($('rendimentoAno').value) || 0;
+  var reajusteAno = parseFloat($('reajusteAno').value) || 0;
+  var horizonte = Math.max(1, parseInt($('horizonte').value, 10) || 10);
+
+  var meses = horizonte * 12;
+  var i = Math.pow(1 + taxaAno / 100, 1 / 12) - 1;
+  var n = prazoAnos * 12;
+  var emprestimo = valorImovel - entrada;
+  var parcela = emprestimo > 0 && i > 0 ? emprestimo * i / (1 - Math.pow(1 + i, -n)) : (n > 0 ? emprestimo / n : 0);
+  $('parcela').textContent = brl(parcela);
+
+  // lado comprar
+  var saldo = emprestimo;
+  for (var m = 0; m < Math.min(meses, n); m++) {
+    saldo = saldo * (1 + i) - Math.min(parcela, saldo * (1 + i));
+  }
+  if (saldo < 0) saldo = 0;
+  var valorFuturoImovel = valorImovel * Math.pow(1 + valorizacaoAno / 100, horizonte);
+  var patrimonioComprar = valorFuturoImovel - saldo;
+
+  // lado alugar: entrada investida + diferenca mensal
+  var r = Math.pow(1 + rendimentoAno / 100, 1 / 12) - 1;
+  var investido = entrada;
+  var aluguelAtual = aluguel;
+  for (var m2 = 0; m2 < meses; m2++) {
+    if (m2 > 0 && m2 % 12 === 0) aluguelAtual = aluguelAtual * (1 + reajusteAno / 100);
+    investido = investido * (1 + r);
+    investido += (parcela + custosMes) - aluguelAtual;
+  }
+
+  $('patComprar').textContent = brl(patrimonioComprar);
+  $('patAlugar').textContent = brl(investido);
+  var v = $('veredito');
+  var diff = Math.abs(patrimonioComprar - investido);
+  if (patrimonioComprar >= investido) {
+    v.textContent = 'Comprar sai na frente em ' + horiz2(horizonte) + ': ' + brl(diff) + ' de patrimônio a mais.';
+    v.style.color = 'var(--green)';
+  } else {
+    v.textContent = 'Alugar e investir sai na frente em ' + horiz2(horizonte) + ': ' + brl(diff) + ' a mais.';
+    v.style.color = 'var(--accent)';
+  }
+}
+function horiz2(a) { return a + (a === 1 ? ' ano' : ' anos'); }
+['aluguel','valorImovel','entrada','custosMes','taxaAno','prazoAnos','valorizacaoAno','rendimentoAno','reajusteAno','horizonte'].forEach(function (id) {
+  $(id).addEventListener('input', calc);
+  $(id).addEventListener('change', calc);
+});
+calc();
+
+</script>
+</body>
+</html>
