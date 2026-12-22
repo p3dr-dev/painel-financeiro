@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de economia: troque um gasto e veja o que vira</title>
+<meta name="description" content="Veja quanto você economiza trocando delivery por marmita, café da rua por café em casa e assinaturas sem uso - e o que essa economia vira em 10 anos.">
+<link rel="canonical" href="https://p3dr-dev.github.io/painel-financeiro/ferramentas/economia-por-substituicao.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de economia: troque um gasto e veja o que vira">
+<meta property="og:description" content="Veja quanto você economiza trocando delivery por marmita, café da rua por café em casa e assinaturas sem uso - e o que essa economia vira em 10 anos.">
+<meta property="og:url" content="https://p3dr-dev.github.io/painel-financeiro/ferramentas/economia-por-substituicao.html">
+<meta property="og:image" content="https://p3dr-dev.github.io/painel-financeiro/assets/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Economia por substituição",
+  "url": "https://p3dr-dev.github.io/painel-financeiro/ferramentas/economia-por-substituicao.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "description": "Veja quanto você economiza trocando delivery por marmita, café da rua por café em casa e assinaturas sem uso - e o que essa economia vira em 10 anos.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "BRL"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Painel Financeiro"
+  }
+}
+</script>
+<style>
+  :root { --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --text:#e6e8ee; --muted:#9aa3b2; --green:#2ecc71; --red:#e74c3c; --accent:#4f8cff; --border:#2a2f3a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: clamp(26px, 4vw, 36px); line-height:1.15; margin: 8px 0 12px; }
+  h2 { margin-top: 34px; font-size: 21px; }
+  .lead { color: var(--muted); font-size: 17px; }
+  .calc { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin: 24px 0; }
+  .calc label { display:block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; text-transform: uppercase; letter-spacing: .05em; }
+  .calc input, .calc select { width:100%; background: var(--panel2); border:1px solid var(--border); color:var(--text); border-radius: 10px; padding: 10px 12px; font-size: 16px; }
+  .row { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+  .result { display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 18px; }
+  .res { background: var(--panel2); border:1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+  .res .k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .res .v { font-size: 22px; font-weight: 800; margin-top: 4px; }
+  .res .v.green { color: var(--green); }
+  .res .v.accent { color: var(--accent); }
+  .bar-bg { height: 10px; background: var(--panel2); border-radius: 999px; overflow: hidden; margin-top: 14px; border:1px solid var(--border); }
+  .bar-fill { height: 100%; background: var(--green); border-radius: 999px; width: 0; transition: width .25s; }
+  table { width:100%; border-collapse: collapse; font-size: 14px; margin-top: 16px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-size: 12px; text-transform: uppercase; font-weight: 500; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  .cta-card { background: linear-gradient(135deg, rgba(79,140,255,.12), rgba(46,204,113,.08)); border:1px solid var(--border); border-radius: 16px; padding: 20px; margin: 34px 0 10px; }
+  .btn { display:inline-block; background:#3670d8; color:#fff; text-decoration:none; padding: 12px 22px; border-radius: 10px; font-weight: 700; margin-top: 8px; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .note { background: var(--panel); border-left: 3px solid var(--accent); border-radius: 8px; padding: 12px 14px; margin: 18px 0; color: var(--muted); font-size: 14px; }
+  .faq details { background: var(--panel); border:1px solid var(--border); border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; }
+  .faq summary { cursor: pointer; font-weight: 600; }
+  .faq p { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+  footer { border-top: 1px solid var(--border); margin-top: 40px; padding-top: 20px; color: var(--muted); font-size: 13px; text-align:center; }
+  small a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<p><small><a href="../index.html">Início</a> › Ferramentas grátis</small></p>
+<h1>Economia por substituição</h1>
+<p class="lead">Corte não é sofrimento: é troca. Coloque quanto você gasta hoje e quanto gastaria com a alternativa - e veja o ano e a década.</p>
+
+<div class="calc">
+
+<div class="row">
+  <div>
+    <label for="a1">Delivery/restaurante - hoje (R$)</label>
+    <input id="a1" type="number" min="0" step="10" value="400">
+  </div>
+  <div>
+    <label for="n1">Com marmita/casa (R$)</label>
+    <input id="n1" type="number" min="0" step="10" value="200">
+  </div>
+</div>
+<div class="row">
+  <div>
+    <label for="a2">Café da rua - hoje (R$)</label>
+    <input id="a2" type="number" min="0" step="10" value="150">
+  </div>
+  <div>
+    <label for="n2">Café em casa (R$)</label>
+    <input id="n2" type="number" min="0" step="10" value="50">
+  </div>
+</div>
+<div class="row">
+  <div>
+    <label for="a3">Assinaturas sem uso - hoje (R$)</label>
+    <input id="a3" type="number" min="0" step="10" value="120">
+  </div>
+  <div>
+    <label for="n3">Mantendo só as usadas (R$)</label>
+    <input id="n3" type="number" min="0" step="10" value="40">
+  </div>
+</div>
+<div class="result">
+  <div class="res"><div class="k">Economia por mês</div><div class="v green" id="mes">-</div></div>
+  <div class="res"><div class="k">Em 1 ano</div><div class="v" id="ano">-</div></div>
+  <div class="res"><div class="k">Investido 10 anos</div><div class="v accent" id="decada">-</div></div>
+</div>
+<p class="muted" id="extra" style="margin:10px 0 0"></p>
+
+</div>
+
+
+<h2>Por que substituição funciona melhor que corte</h2>
+<p>Cortar gera perda; trocar gera uma alternativa. Delivery → marmita, café da rua → café em casa, assinatura sem uso → só as usadas: você mantém o prazer e reduz o custo.</p>
+<h2>Como usar</h2>
+<ol><li>Prefira trocas que você não sente falta (as do "tanto faz").</li><li>Coloque a economia em aporte automático no dia do salário - senão ela "some".</li><li>Revise a cada 3 meses.</li></ol>
+<h2>Onde a economia rende mais</h2>
+<p>Na <a href="../artigos/sair-do-vermelho-em-30-dias.html">dívida caríssima</a> primeiro (juros de 12% ao mês), depois na <a href="../artigos/reserva-de-emergencia.html">reserva</a>, depois em <a href="../artigos/investir-para-iniciantes.html">investimentos</a>. A projeção de 10 anos usa 0,8% ao mês como cenário ilustrativo - não é promessa.</p>
+<div class="note">O cálculo é feito no seu navegador; nada é enviado.</div>
+
+
+<div class="cta-card">
+  <p><strong>Quer controlar gastos, orçamentos e metas num painel único?</strong> O Painel Financeiro Pessoal roda no navegador, funciona offline e não pede cadastro.</p>
+  <a class="btn" href="https://pay.hotmart.com/V108981642F?src=ferramenta-economia-por-substituicao">Quero o painel - R$ 27,90</a>
+  <p class="muted" style="margin-bottom:0">Prefere ver antes? <a href="../demo.html">Teste a demo grátis</a>.</p>
+</div>
+
+<footer>Ferramenta gratuita do <a href="../index.html">Painel Financeiro Pessoal</a> · cálculos feitos no seu navegador, nada é enviado para servidores</footer>
+</div>
+<script>
+
+var $ = function (id) { return document.getElementById(id); };
+function brl(v) { return 'R$ ' + v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+function calc() {
+  var economia = 0;
+  var negativos = 0;
+  for (var k = 1; k <= 3; k++) {
+    var a = parseFloat($('a' + k).value) || 0;
+    var n = parseFloat($('n' + k).value) || 0;
+    if (n > a) negativos++;
+    economia += a - n;
+  }
+  $('mes').textContent = brl(economia);
+  $('ano').textContent = brl(economia * 12);
+  var i = 0.008, meses = 120;
+  var futuro = economia > 0 ? economia * ((Math.pow(1 + i, meses) - 1) / i) : 0;
+  $('decada').textContent = brl(futuro);
+  $('extra').textContent = negativos > 0 ? 'Alguma troca custa MAIS caro que hoje - ajuste para a economia real.' : (economia > 0 ? 'Guardando a economia todo mês a 0,8%: vira ' + brl(futuro) + ' em 10 anos.' : '');
+}
+for (var k = 1; k <= 3; k++) {
+  ['a', 'n'].forEach(function (pre) {
+    var el = $(pre + k);
+    el.addEventListener('input', calc);
+    el.addEventListener('change', calc);
+  });
+}
+calc();
+
+</script>
+</body>
+</html>
